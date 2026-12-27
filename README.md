@@ -10,18 +10,20 @@
 4. Run the corresponding reference fixture and extend it with a failure test.
 5. Explain what the result proves, and what it does not.
 
-[Open the offline interview workbench](interview-workbench.html) (download the HTML and open it in a browser; GitHub's source preview is not an interactive website). It includes topic filters, self-assessment questions and a locally saved study checklist. No server, account or key needed.
+[Open the offline interview workbench](interview-workbench.html) (download the HTML and open it in a browser; GitHub's source preview is not an interactive website). It includes 36 chapter rehearsals plus the original 12 quick drills, searchable study tracks, a 30-second speaking timer, worked examples and a locally saved three-point self-check (not an automated grade). No server, account or key needed.
 
-## Six subject bundles — 30 new pages (130 pages total)
+## Six subject bundles — 36 new pages (136 pages total)
 
 | Subject | Practice notebook (PDF) | Detailed practice guide | Reference notebook |
 |---|---|---|---|
-| Computer science & systems | [5-page notebook](notebooks/01-cs-fundamentals.pdf) | [OS, networking, databases, concurrency](bundles/01-cs-fundamentals.md) | System Design |
-| Models, LLMs & retrieval | [5-page notebook](notebooks/02-llms-and-ml.pdf) | [Training, transformers, serving, RAG, eval](bundles/02-llms-and-ml.md) | Hugging Face |
-| Agents, MCP & computer use | [5-page notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
-| System design & AI production | [5-page notebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
-| Coding & debugging | [5-page notebook](notebooks/05-coding-and-debugging.pdf) | [DSA practice, failures, interview drills](bundles/05-coding-and-debugging.md) | System Design |
-| Data engineering & MLOps | [5-page notebook](notebooks/06-data-and-mlops.pdf) | [Leakage, baselines, deployment, evaluation](bundles/06-data-and-mlops.md) | Hugging Face |
+| Computer science & systems | [6-page field notebook](notebooks/01-cs-fundamentals.pdf) | [OS, networking, databases, concurrency](bundles/01-cs-fundamentals.md) | System Design |
+| Models, LLMs & retrieval | [6-page field notebook](notebooks/02-llms-and-ml.pdf) | [Training, transformers, serving, RAG, eval](bundles/02-llms-and-ml.md) | Hugging Face |
+| Agents, MCP & computer use | [6-page field notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
+| System design & AI production | [6-page field notebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
+| Coding & debugging | [6-page field notebook](notebooks/05-coding-and-debugging.pdf) | [DSA practice, failures, interview drills](bundles/05-coding-and-debugging.md) | System Design |
+| Data engineering & MLOps | [6-page field notebook](notebooks/06-data-and-mlops.pdf) | [Leakage, baselines, deployment, evaluation](bundles/06-data-and-mlops.md) | Hugging Face |
+
+Each new handwritten chapter starts with a plain-language mental model, then an open diagram, precise explanation, concrete worked example, natural first-person interview response, optional advanced follow-up and independent exercise. The paired Markdown guide preserves the earlier material and extends each chapter with source-specific study directions. Read a chapter, speak the answer aloud, then build or test the example.
 
 ## Original illustrated notebooks — all 100 pages retained
 
@@ -65,4 +67,4 @@ Three deterministic reference fixtures: retrieval quality, lost-response retry/i
 - [Google SRE](https://sre.google/sre-book/monitoring-distributed-systems/), [OWASP API Security](https://owasp.org/www-project-api-security/)
 - [OpenTelemetry](https://opentelemetry.io/docs/), [Python](https://docs.python.org/3/), [SQLite](https://www.sqlite.org/lang_transaction.html)
 
-Supplemental PDF build: optional ReportLab; run `python scripts/build_notebooks.py`. The original PDFs are unmodified. Provider-specific examples can change. Pin tool and model revisions when reproducing them. Industry diagrams are illustrative unless explicitly supported by an upstream reference. Please propose source-backed corrections, new exercises with expected outputs, or tests that expose a real gap; avoid generic question dumps.
+Supplemental PDF and expanded-guide build: optional ReportLab; run `python scripts/build_notebooks.py`. The structured source is `scripts/field_notes.json`; the embedded Caveat fonts are distributed with their SIL Open Font License in `assets/fonts/`. The original PDFs are unmodified. Provider-specific examples can change. Pin tool and model revisions when reproducing them. Industry diagrams are illustrative unless explicitly supported by an upstream reference. Please propose source-backed corrections, new exercises with expected outputs, or tests that expose a real gap; avoid generic question dumps.

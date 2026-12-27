@@ -251,3 +251,25 @@ Document data source/size, leakage audit, splits, model/seed, metrics and uncert
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### A model that cheats by seeing tomorrow
+
+We predict whether tomorrow's delivery will be late.
+
+[Open the handwritten diagram and worked example](../notebooks/06-data-and-mlops.pdf#page=7)
+
+**Meaning:** Leakage occurs when training uses information that would not exist at prediction time. An impressive evaluation can be meaningless. Reconstruct the information cutoff, split by time and compare a simple baseline.
+
+**Interview question:** how do you trust a 99% model?
+
+**Practice answer:** I ask **what was known when the prediction was made**. I remove future-derived variables, split by event time, audit preprocessing, and compare against a baseline. I report relevant metrics on an untouched test set.
+
+**Try it:** A feature says delivery duration. If actual duration is recorded after arrival, remove it. A promised delivery window available at dispatch may be valid.
+
+**Deep dive:**
+- [scikit-learn pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) — avoid leakage.
+- [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — time-order validation.

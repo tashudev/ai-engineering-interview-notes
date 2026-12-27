@@ -260,3 +260,25 @@ Count complexity with input variables defined. Mention trade-off, limitations an
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### The bracket check that lies
+
+Input: ([)]  /  same counts, wrong nesting.
+
+[Open the handwritten diagram and worked example](../notebooks/05-coding-and-debugging.pdf#page=7)
+
+**Meaning:** A stack is last-in, first-out. Read left to right: push opening symbols; for a closing symbol, compare it to the top and pop only if it matches. The final stack must be empty.
+
+**Interview question:** why not just count brackets?
+
+**Practice answer:** Counts do not capture order. A **stack preserves nesting**. I process each character once, reject mismatches or an empty-stack pop, and require an empty stack at the end. Time O(n), extra space O(n).
+
+**Try it:** Trace ([]). Each close matches the top, and the stack becomes empty. Now test an early closing bracket, an unmatched opening bracket and empty input.
+
+**Deep dive:**
+- [Python data structures](https://docs.python.org/3/tutorial/datastructures.html) — list as stack.
+- [Python unittest](https://docs.python.org/3/library/unittest.html) — edge-case tests.

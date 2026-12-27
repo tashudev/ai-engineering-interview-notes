@@ -245,3 +245,25 @@ Validate types, limits and permitted fields; parameterize database queries inste
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### One item. Two buyers?
+
+Two customers buy the last item at the same time.
+
+[Open the handwritten diagram and worked example](../notebooks/01-cs-fundamentals.pdf#page=7)
+
+**Meaning:** A check followed by a separate write is not atomic: another request can change the value between them. An atomic conditional update plus transaction checks the condition and modifies the row together.
+
+**Interview question:** how do you stop overselling?
+
+**Practice answer:** I make the **database enforce the invariant**: stock cannot go below zero. I update only when stock is positive, confirm the affected row count, and test two concurrent requests for the last item.
+
+**Try it:** Stock = 2 and three requests arrive. Exactly two successful updates; the third gets no affected row. A multi-item order needs an all-or-nothing transaction.
+
+**Deep dive:**
+- [SQLite transactions](https://www.sqlite.org/lang_transaction.html) — atomic commit.
+- [SQLite UPDATE](https://www.sqlite.org/lang_update.html) — conditional write.

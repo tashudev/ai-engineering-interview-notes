@@ -260,3 +260,25 @@ Check actual model ID + pinned revision, license, tokenizer, hardware memory (we
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### Can an answer show its evidence?
+
+Question: when does a fictional refund window close?
+
+[Open the handwritten diagram and worked example](../notebooks/02-llms-and-ml.pdf#page=7)
+
+**Meaning:** Retrieval quality depends on what the search returns, not how fluent the final text is. A duplicate doesn't cover a second relevant document. Here A is found but C is missing.
+
+**Interview question:** what would you evaluate in RAG?
+
+**Practice answer:** I check **retrieval separately from generation**. I measure whether relevant sources are found, then verify the answer against those sources. I report rank, duplicate handling and citation correctness, and test missing or conflicting documents.
+
+**Try it:** If order is [C, A, B], precision is 2/3, recall is 2/2, reciprocal rank is 1. What if C contradicts A? Inspect applicability, not just rank.
+
+**Deep dive:**
+- [Ranking metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) — metric definitions.
+- [RAG paper](https://arxiv.org/abs/2005.11401) — retrieval + generation.

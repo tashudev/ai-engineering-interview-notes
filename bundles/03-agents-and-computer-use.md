@@ -262,3 +262,25 @@ Replay the same captured decision under different policies to isolate execution 
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### One request. Two tickets?
+
+Imagine an agent opening one support ticket for a user.
+
+[Open the handwritten diagram and worked example](../notebooks/03-agents-and-computer-use.pdf#page=7)
+
+**Meaning:** The reply can disappear after the database commit. A timeout does not mean the write failed. Keep the original key and compare the original payload; changed payload with the same key must be rejected.
+
+**Interview question:** How do you make retries safe?
+
+**Practice answer:** I don't assume a timed-out request did nothing. I store a durable operation key and its result in the same transaction, then return that result on retry. I test a lost reply and verify the actual side-effect count, not just the response status.
+
+**Try it:** Same req-7, but a different ticket description? Reject the conflict. If the effect is external, a local transaction alone cannot guarantee exactly-once delivery.
+
+**Deep dive:**
+- [SQLite transactions](https://www.sqlite.org/lang_transaction.html) — atomic commit.
+- [Toolkit recovery lab](https://github.com/tashudev/ai-engineering-toolkit) — replay evidence.

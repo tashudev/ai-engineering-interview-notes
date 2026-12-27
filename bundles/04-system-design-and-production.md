@@ -258,3 +258,25 @@ Use synthetic fixture for deterministic checks, then separate held-out quality e
 - Return to the original notebooks for deeper study; these are supplemental pages, not a replacement.
 
 <!-- expanded-field-notes:end -->
+
+<!-- study-experiments:start -->
+
+## Illustrated study experiments
+
+### Why does a fast model feel slow?
+
+Three requests share a service that can handle two at once.
+
+[Open the handwritten diagram and worked example](../notebooks/04-system-design-and-production.pdf#page=7)
+
+**Meaning:** Here all three requests take the same service time. C feels twice as slow because queue time counts too. More retries can make that queue worse; measure queue age and latency distribution.
+
+**Interview question:** how would you handle overload?
+
+**Practice answer:** I distinguish waiting time from processing time. I bound concurrency and queue length, use deadlines and **backpressure** when demand exceeds capacity, and test with a slow dependency before adding more hardware.
+
+**Try it:** If service is 1s but arrivals keep exceeding two requests per second, the queue can still grow. Introduce admission control and measure rejected work as well.
+
+**Deep dive:**
+- [Google SRE signals](https://sre.google/sre-book/monitoring-distributed-systems/) — queue + latency.
+- [Python asyncio queues](https://docs.python.org/3/library/asyncio-queue.html) — bounded queues.

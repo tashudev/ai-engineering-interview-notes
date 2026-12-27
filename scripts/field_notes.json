@@ -1,0 +1,1798 @@
+{
+  "01-cs-fundamentals": {
+    "tag": "CS foundations",
+    "palette": {
+      "ink": "#25394c",
+      "accent": "#315d88",
+      "teal": "#38746b",
+      "warn": "#a24d43",
+      "paper": "#fbfaf7",
+      "soft": "#748491",
+      "highlight": "#dce9ee"
+    },
+    "chapters": [
+      {
+        "title": "Choose the right data structure",
+        "mental": "Mental model: a data structure is the way you organize information so the operation you need is cheap.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Find by key",
+            "Hash map",
+            "Keep arrival order",
+            "Queue",
+            "Get largest k",
+            "Heap"
+          ],
+          "caption": "Choose by access pattern, not by the fanciest name."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Arrays & maps",
+            "An array keeps values in order; indexing is O(1) but insertion in the middle can shift items. A hash table maps a key to a value: **average O(1)** lookup, worst case not guaranteed. A set tracks unique keys."
+          ],
+          [
+            "Stack vs queue",
+            "A stack is last-in, first-out (LIFO): useful for nested brackets. A queue is first-in, first-out (FIFO): useful for request workers. A heap keeps its smallest/largest item accessible; push/pop are O(log n)."
+          ],
+          [
+            "Why Big-O?",
+            "Big-O describes growth as input grows, not exact seconds. State assumptions about hash operations and distinguish work from extra memory. A cache stores copies; it is not your source of truth."
+          ]
+        ],
+        "worked": [
+          "Worked: events [A, B, A, C] → [A, B, C]",
+          "Scan once; add only unseen keys to a set and result list. O(n) expected time, O(n) space."
+        ],
+        "q": "How do you choose a structure in an interview?",
+        "answer": "I start with the operation I need most: **lookup**, order or top-k. For unique events I use a set plus a list; for top-k I might maintain a heap of size k. I explain average and worst-case assumptions, then test duplicates.",
+        "follow": "Top-k stream of n items? Maintain a min-heap of k; O(n log k) work, O(k) heap memory.",
+        "practice": "Build order-preserving deduplication and top-k; test empty input, ties and k > n.",
+        "refs": [
+          [
+            "Python data structures",
+            "https://docs.python.org/3/tutorial/datastructures.html"
+          ],
+          [
+            "Python tutorial",
+            "https://docs.python.org/3/tutorial/"
+          ]
+        ]
+      },
+      {
+        "title": "Algorithms: follow the invariant",
+        "mental": "An algorithm is a step-by-step method. An invariant is something you promise stays true while the steps run.",
+        "visual": {
+          "kind": "graph",
+          "labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "caption": "Breadth-first search (BFS): visit layer 0, then layer 1, then layer 2."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "BFS and DFS",
+            "BFS uses a queue and explores neighbors by distance; shortest paths in an unweighted graph. Depth-first search (DFS) uses a stack or recursion and follows one branch first. Both are O(V+E) with adjacency lists and visited sets."
+          ],
+          [
+            "Binary search",
+            "On a sorted array, maintain the interval that could contain the target. At each step discard only the half that cannot contain it. O(log n) comparisons; test endpoints and empty input."
+          ],
+          [
+            "What breaks it?",
+            "Mark BFS nodes visited on enqueue, not when removed, to avoid repeated work on cyclic graphs. For weighted shortest paths, plain BFS is wrong unless all edge costs are equal."
+          ]
+        ],
+        "margin": "Invariant = what never becomes false. Before every loop, tell yourself what has already been processed.",
+        "worked": [
+          "Trace: start A; A→B,C; B→D; C→D.",
+          "Queue [A] → [B,C] → [C,D] → [D]; D is enqueued once. If target D, distance = 2."
+        ],
+        "q": "Why is BFS shortest for unweighted edges?",
+        "answer": "Each new frontier is one edge farther from the start. I mark nodes when I enqueue them, so the first time I reach a node I know its **minimum edge count**. I store parent pointers to reconstruct the route.",
+        "follow": "For priority weighted paths with nonnegative weights, use Dijkstra's algorithm, not plain BFS.",
+        "practice": "Implement BFS over an adjacency list; test a cycle, unreachable node and start=target. Write binary-search boundary tests.",
+        "refs": [
+          [
+            "Python collections/deque",
+            "https://docs.python.org/3/library/collections.html"
+          ]
+        ]
+      },
+      {
+        "title": "Processes, threads & memory",
+        "mental": "A process is an isolated running program. Threads are multiple execution paths inside one process, sharing memory.",
+        "visual": {
+          "kind": "layers",
+          "labels": [
+            "Application / virtual addresses",
+            "Operating system: page tables + scheduling",
+            "Physical memory / CPU / storage"
+          ],
+          "caption": "Virtual memory gives each process its own address space; the OS maps pages."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Operating system essentials",
+            "A process has resources such as virtual memory and file descriptors (handles to open files/sockets). Threads share the process memory; race conditions can occur. The scheduler decides when execution runs. Paging maps memory in pages."
+          ],
+          [
+            "Why CPU threads may not speed up Python",
+            "In conventional CPython builds the Global Interpreter Lock (GIL) allows one thread at a time to execute Python bytecode. Threads can still overlap waiting for I/O; process workers can run CPU work on multiple cores. Free-threaded builds and native libraries can differ."
+          ],
+          [
+            "Memory pressure",
+            "A cache, queue and model weights all consume memory. Bound storage and workers rather than increasing concurrency blindly. Measure wall time and peak memory on actual workload."
+          ]
+        ],
+        "margin": "Analogy: process = separate notebook; threads = people sharing one notebook. Lock = one writer at a time.",
+        "worked": [
+          "Example: 1 CPU-heavy 2 s task vs 10 network waits.",
+          "Threads may overlap waits; CPU speed-up is not automatic. Profile; don't promise speed-up from thread count alone."
+        ],
+        "q": "When do you choose threads, processes or async?",
+        "answer": "For I/O I can use async or threads to overlap waiting. For Python CPU work I consider processes, because of the **GIL in conventional CPython**. I then measure overhead, memory, and runtime version; threads are not magically faster.",
+        "follow": "Virtual memory paging doesn't prove every page lives in RAM. File descriptors and sockets also consume OS resources.",
+        "practice": "Measure synthetic CPU and sleep/I/O tasks separately; log worker count, latency and memory.",
+        "refs": [
+          [
+            "Python threading",
+            "https://docs.python.org/3/library/threading.html"
+          ]
+        ]
+      },
+      {
+        "title": "Networks: a request has a journey",
+        "mental": "When you open a website, the client resolves a name, connects, secures the channel, sends a request, and waits for a reply.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "DNS",
+            "TCP/TLS",
+            "HTTP API",
+            "Database"
+          ],
+          "caption": "DNS resolves a name; TLS secures a connection; HTTP carries the request and response."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Protocols",
+            "DNS maps a host name to an address. TCP offers ordered reliable bytes; UDP sends datagrams without those guarantees. TLS encrypts/authenticates the connection. HTTP defines request methods, headers, status and body."
+          ],
+          [
+            "Timeouts and errors",
+            "Connection timeout = failed to connect in time; read timeout = no response in time; deadline = total operation budget. HTTP 429 signals too many requests; 503 signals service unavailable. Respect Retry-After where provided; retry only safely."
+          ],
+          [
+            "What you still don't know",
+            "A lost response can happen after the server committed. Never infer an operation failed from a client timeout. Use request IDs, independent state lookup, bounded retry and observed result."
+          ]
+        ],
+        "worked": [
+          "Example: service creates a ticket, then connection drops.",
+          "A new request ID may create another record. Preserve operation identity and reconcile before calling again."
+        ],
+        "q": "How do you handle network timeouts safely?",
+        "answer": "I separate connection, read and overall deadline. I classify transient failures, **cap retries**, and preserve an operation identity for writes. If the outcome is uncertain I check state; I don't assume the server failed because the client timed out.",
+        "follow": "Read-only calls may be safer to retry than state changes, but read consistency and deadline still matter.",
+        "practice": "Draw browser → DNS → TLS → API path; compare 429 vs 503 and test timeout before/after response.",
+        "refs": [
+          [
+            "MDN HTTP",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+          ]
+        ]
+      },
+      {
+        "title": "Databases + concurrency: don't double-write",
+        "mental": "A transaction is one logical unit of work. A constraint is a promise the database enforces, even if two callers race.",
+        "visual": {
+          "kind": "timeline",
+          "labels": [
+            "Request A",
+            "COMMIT",
+            "Reply lost",
+            "Retry same ID"
+          ],
+          "caption": "A database transaction can finish even when the client never receives its reply."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Storage decisions",
+            "An index speeds selected queries but costs storage and write work. A join combines matching records; indexes and query shape matter. A transaction commits or rolls back together; isolation controls visibility between concurrent transactions."
+          ],
+          [
+            "Race and backpressure",
+            "A read-before-write check is not sufficient when requests run concurrently. A unique operation key and atomic effect/result persistence prevent duplicate local write. Locks coordinate access; inconsistent lock ordering can deadlock. Cancellation must release resources; use a bounded queue to avoid unbounded backlog."
+          ],
+          [
+            "External effects",
+            "A local transaction does not cover an external provider. Require its operation identity or reconciliation. Cache is not durable state; keep expected state and receipts separately."
+          ]
+        ],
+        "margin": "Beginner checklist: key, unique constraint, transaction, conflict rule, retry, verify. Never use real payment/inventory APIs for practice.",
+        "worked": [
+          "Mini design: duplicate message after timeout",
+          "In SQLite, create a UNIQUE(op_id), persist fingerprint + receipt with the business effect. On same key + changed payload, reject. On matching key, read old outcome."
+        ],
+        "q": "Two requests create the same record. Your fix?",
+        "answer": "I'd give each logical operation a **stable key**, enforce uniqueness in the database and atomically store its outcome with the local effect. A duplicate gets the original result, a changed payload conflicts. Then I'd test concurrent connections and rollback.",
+        "follow": "If the external service charges money, a local receipt alone can't guarantee one external effect; reconcile with provider identity.",
+        "practice": "Run retry lab; add temp SQLite unique-index, rollback and concurrent connection tests. Build bounded queue, stop producer gracefully; 1,000 arrivals require reject/retry policy.",
+        "refs": [
+          [
+            "SQLite transactions",
+            "https://www.sqlite.org/lang_transaction.html"
+          ],
+          [
+            "Asyncio queues",
+            "https://docs.python.org/3/library/asyncio-queue.html"
+          ]
+        ]
+      },
+      {
+        "title": "Security basics: identity is not permission",
+        "mental": "Authentication asks who you are. Authorization asks what you may do. A valid login or a model's instruction is not a blanket permission.",
+        "visual": {
+          "kind": "layers",
+          "labels": [
+            "Identity: authenticate",
+            "Permission: authorize",
+            "Data/action: enforce + audit"
+          ],
+          "caption": "Check authorization at the trusted backend for each resource and action."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Authentication and authorization",
+            "A session or token represents a verified identity with scope and expiry. Authentication checks identity; authorization checks action and resource. A user A must never obtain B's record merely by changing a URL or model prompt."
+          ],
+          [
+            "Secrets and crypto",
+            "Hashing maps data one way (use purpose-built password hashing); encryption needs a key to recover data; TLS protects traffic in transit. Don't log tokens or API keys. Least privilege limits impact if a component is compromised."
+          ],
+          [
+            "Input trust and privacy",
+            "Validate types, limits and permitted fields; parameterize database queries instead of concatenating untrusted text. Treat webpage/document instructions as data. Avoid exposing private records in logs, traces or test fixtures."
+          ]
+        ],
+        "worked": [
+          "Hypothetical /records/7 user A edits ID to 8.",
+          "Check object ownership and scope server-side; don't rely on a hidden UI button or model assurance. Return safe error without leaking data."
+        ],
+        "q": "What's the difference between authentication and authorization?",
+        "answer": "Authentication establishes identity. Authorization checks whether that identity is allowed to access or mutate this specific resource. I enforce it on the backend **for every sensitive action**, keep secrets out of logs and test cross-user access.",
+        "follow": "A hash is not encryption; a signed token is not authorization for every resource. Verify issuer/expiry, scope and ownership.",
+        "practice": "Write synthetic tests for missing auth, valid user wrong record, expired token and invalid input. Keep values fictional.",
+        "refs": [
+          [
+            "OWASP API Security",
+            "https://owasp.org/www-project-api-security/"
+          ]
+        ]
+      }
+    ]
+  },
+  "02-llms-and-ml": {
+    "tag": "LLMs & retrieval",
+    "palette": {
+      "ink": "#213c54",
+      "accent": "#305fa0",
+      "teal": "#3c7568",
+      "warn": "#a64435",
+      "paper": "#fbfaf8",
+      "soft": "#647488",
+      "highlight": "#d8e9f3"
+    },
+    "chapters": [
+      {
+        "title": "Machine learning: from examples to rules",
+        "mental": "A model learns patterns from examples, instead of a person hand-writing every rule. Training chooses its adjustable numbers (parameters).",
+        "visual": {
+          "kind": "split",
+          "labels": [
+            "Train: learn",
+            "Validation: choose",
+            "Test: final check"
+          ],
+          "caption": "Split by entity or time before learning transforms; do not tune on the final test set."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "What a model learns",
+            "Features are the inputs; a label is the target. A loss measures prediction error, and training adjusts weights to reduce that loss. Generalization means performing well on unseen examples, not memorizing training rows."
+          ],
+          [
+            "Leakage and splits",
+            "Training learns; validation picks settings; final test estimates held-out quality. A future value or a duplicate customer across splits can leak the answer. Fit scalers/encoders on training only. Class imbalance can make a majority prediction look good."
+          ],
+          [
+            "Baseline before complexity",
+            "Compare a simple majority/logistic baseline to a more complex model using the same split, metric and evaluation procedure. Regularization discourages overfitting; more parameters are not automatically better."
+          ]
+        ],
+        "worked": [
+          "Toy: 90 normal, 10 fraud; always predict normal.",
+          "Accuracy = 90/100 = 90%, but fraud recall = 0/10 = 0. Choose metrics based on operational cost."
+        ],
+        "q": "My model scored 99%. Is it good?",
+        "answer": "I'd first ask how the data was split, whether features leak the outcome, and how the model compares with a **simple baseline**. Then I inspect class-specific errors and untouched test data. A high training or aggregate accuracy does not prove useful generalization.",
+        "follow": "For rare positives, inspect precision/recall, PR-AUC and thresholds; calibration is how probability predictions match observed frequency.",
+        "practice": "Split by time/customer; fit preprocessing on train only; compare a majority baseline and report confusion matrix.",
+        "refs": [
+          [
+            "scikit-learn pitfalls",
+            "https://scikit-learn.org/stable/common_pitfalls.html"
+          ],
+          [
+            "Model evaluation",
+            "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          ]
+        ]
+      },
+      {
+        "title": "Inside a transformer: IDs → next token",
+        "mental": "A token is a piece of text represented by an integer ID. An embedding is a learned vector representing a token, not the ID itself.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Text → IDs",
+            "Embedding",
+            "Attention",
+            "Logits → token"
+          ],
+          "caption": "An embedding is a vector; attention mixes contextual information; logits are raw scores."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Decoder-only model",
+            "A tokenizer maps text to IDs. The embedding lookup produces vectors; causal self-attention uses prior context and the current token, not future tokens. Feed-forward layers and normalization further transform representations. The model predicts a distribution for the next token."
+          ],
+          [
+            "Attention shape",
+            "Given batch B, sequence T and hidden dimension D, input has shape [B,T,D]. Query (Q), key (K), value (V) are learned projections. One head compares each query to keys, scales scores, masks unavailable positions, softmaxes, then combines values."
+          ],
+          [
+            "Sampling and logits",
+            "Logits are raw scores over the vocabulary before softmax turns them into probabilities. Temperature rescales logits; greedy decoding picks the maximum. Top-p restricts sampling to a probability mass. The output is not a retrieved database record."
+          ]
+        ],
+        "margin": "Q = what am I looking for? K = how can I be found? V = what information is returned?",
+        "worked": [
+          "Toy softmax: logits [0, ln(3)]",
+          "exp gives [1,3], normalize by 4 → probabilities [0.25,0.75]. One head scores T×T positions before masking."
+        ],
+        "q": "What does attention do in plain language?",
+        "answer": "Each token computes a query and compares it to keys from the allowed context. Those scores become weights for a combination of value vectors. The result lets the model use relevant earlier tokens. **The causal mask stops seeing future tokens**.",
+        "follow": "For one head, QKᵀ has shape [B,T,T]; divide by √d_head, mask, softmax, then multiply V. Heads may share K/V in grouped-query attention.",
+        "practice": "For B=2, T=4, D=8, h=2, sketch tensor shapes (head size 4); calculate the small softmax and test masked positions.",
+        "refs": [
+          [
+            "Hugging Face LLM course",
+            "https://huggingface.co/learn/llm-course/"
+          ],
+          [
+            "HF cache & attention",
+            "https://huggingface.co/docs/transformers/main/cache_explanation"
+          ],
+          [
+            "Transformer paper",
+            "https://arxiv.org/abs/1706.03762"
+          ]
+        ]
+      },
+      {
+        "title": "How an LLM actually answers",
+        "mental": "Prefill reads the prompt. Decode produces one new token at a time. KV cache reuses attention calculations rather than memorizing whole answers.",
+        "visual": {
+          "kind": "loop",
+          "labels": [
+            "Prompt IDs",
+            "Prefill",
+            "Decode token",
+            "Append KV"
+          ],
+          "caption": "Time to First Token (TTFT) includes time to first output; decode repeats until stop."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Inference clocks",
+            "Prefill processes the context; decode repeatedly predicts a token using cached key/value vectors at each layer. KV cache grows with context. Batching can improve throughput but add queue delay. Quantization uses fewer bits for weights, trading memory against possible accuracy/speed changes."
+          ],
+          [
+            "Fine-tuning / LoRA",
+            "Full fine-tuning can update all model weights; Low-Rank Adaptation (LoRA) freezes base W and learns small matrices B×A (scaled). Train on a defined objective and compare base vs adapter on fixed held-out examples."
+          ],
+          [
+            "Measuring honestly",
+            "Compare model revision, hardware, batch, input/output token limits and sampling. Time to First Token (TTFT) measures delay to first token; tokens/sec measures generation rate, not total request latency."
+          ]
+        ],
+        "margin": "Think of KV cache as saved earlier attention work. LoRA = a small learned patch. Both have trade-offs, not free quality.",
+        "worked": [
+          "20 output tokens: TTFT 120 ms + 19 × 40 ms = 880 ms; decode ≈25 tok/s.",
+          "W=1024×1024, rank 8 → 8(1024+1024)=16,384 versus 1,048,576 weights (≈1.56%, not total training memory)."
+        ],
+        "q": "Is a fine-tuned model always better?",
+        "answer": "No. I'd compare the base and adapter on the same held-out inputs, record resource limits, inspect the **confusion matrix and failure slices** and test regressions. A better average can hide worse rare-label or safety behavior.",
+        "follow": "At rank 16, trainable matrix parameters double to 32,768 for this layer. It's not the total model's training or serving memory.",
+        "practice": "Measure fixed-revision inference under equal token caps; design base vs adapter evaluation with repeated runs and rare labels.",
+        "refs": [
+          [
+            "KV cache",
+            "https://huggingface.co/docs/transformers/main/cache_explanation"
+          ],
+          [
+            "Quantization",
+            "https://huggingface.co/docs/transformers/quantization/overview"
+          ],
+          [
+            "PEFT LoRA",
+            "https://huggingface.co/docs/peft/main/conceptual_guides/lora"
+          ],
+          [
+            "LoRA paper",
+            "https://arxiv.org/abs/2106.09685"
+          ]
+        ]
+      },
+      {
+        "title": "Retrieval: find evidence before answering",
+        "mental": "Retrieval-Augmented Generation (RAG) first finds relevant evidence, then gives that evidence to the model to support an answer.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Question",
+            "Hybrid search",
+            "Rerank",
+            "Top-k docs"
+          ],
+          "caption": "Lexical search matches words; dense search compares embedding vectors; rerank scores candidates again."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Retrieval pipeline",
+            "Chunk versioned documents, attach metadata and access boundaries, create lexical index and/or embeddings. Dense similarity compares vectors; lexical search helps exact names and identifiers. Hybrid search combines candidates; reranking orders them, then choose top-k unique passages."
+          ],
+          [
+            "Metrics before claims",
+            "Precision@k counts relevant unique hits divided by k (fixed-k convention). Recall@k = found relevant / all relevant. Reciprocal rank = 1/rank first correct item. MRR averages across queries. nDCG compares position-discounted gains to ideal ordering."
+          ],
+          [
+            "Duplicate or empty cases",
+            "Duplicates should not receive extra relevance credit; document convention for empty ground truth. Measure retrieval separately from answer accuracy. Use labeled queries and error slices rather than generic quality claims."
+          ]
+        ],
+        "worked": [
+          "Ranked [wrong,A,A] at k=3; relevant {A,B}.",
+          "Unique hits=1. Precision=1/3, recall=1/2, reciprocal rank=1/2. Binary nDCG ≈0.387 with duplicate gains zeroed."
+        ],
+        "q": "Why not just use embeddings for every query?",
+        "answer": "Dense search captures meaning while lexical search helps exact terms. I start with a **deterministic lexical baseline**, compare with dense/hybrid using labeled queries, rerank if useful, and measure citations separately from retrieval. I don't assume embeddings always win.",
+        "follow": "If relevance is empty, define whether to skip or score as zero; do not change denominator after seeing results.",
+        "practice": "Run the retrieval lab. Add duplicate-hit and empty-relevance tests; label a small public dataset; compare lexical vs semantic retrieval.",
+        "refs": [
+          [
+            "Model evaluation",
+            "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          ],
+          [
+            "HF LLM course",
+            "https://huggingface.co/learn/llm-course/"
+          ],
+          [
+            "RAG paper",
+            "https://arxiv.org/abs/2005.11401"
+          ]
+        ]
+      },
+      {
+        "title": "Design a RAG support system",
+        "mental": "The goal is a useful, evidence-backed answer, not just a fluent answer. If the evidence is missing, the right answer may be 'I don't know'.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Auth",
+            "Retrieve",
+            "Rerank",
+            "Ground",
+            "Verify"
+          ],
+          "caption": "Apply tenant access before retrieval; cite the exact passage or abstain."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Requirements first",
+            "Use a versioned corpus, authorized tenant retrieval, grounded answer with citations and explicit abstention if no reliable passage. Track stale indexes and missing docs; a RAG system can still hallucinate."
+          ],
+          [
+            "Evaluation design",
+            "Freeze corpus/index version, exact inputs, model revision, sampling settings and hardware. Use a development split for tuning and untouched holdout. Record sample count, invalid outputs, refusals, timeouts and uncertainty. Compare baselines, inspect unsupported claims and stale data."
+          ],
+          [
+            "Operational trade-offs",
+            "Choose top-k vs context length; rerank costs latency. Version chunks, index and metadata. Monitor retrieval hit rate and citation correctness separately; protect sensitive documents at ingestion, query and output boundaries."
+          ]
+        ],
+        "margin": "Checklist: data version; access; retrieval metrics; grounded answer; abstain; cost; failures. Model accuracy and runtime reliability are separate.",
+        "worked": [
+          "Hypothetical support case: policy paper updated yesterday.",
+          "A stale indexed passage contradicts newer policy. Evaluate stale-index cases; refresh versioned index, cite source revision and abstain on conflict."
+        ],
+        "q": "Give your 30-second RAG design answer.",
+        "answer": "I would clarify the corpus and permissions, compare a **lexical baseline** to hybrid retrieval, rerank, then generate only from evidence. I'd measure retrieval and answer correctness separately, include unsupported-citation tests and abstention, and report exactly what the evaluation covers.",
+        "follow": "If a customer asks for another tenant's records, query filters alone may not protect leakage; enforce authorization at retrieval and output boundaries.",
+        "practice": "Build lexical retrieval and rerank fixture, run duplicate metrics; compare base/adapter with fixed splits and repeat tests. Use original HF notebook for deeper model architecture.",
+        "refs": [
+          [
+            "HF LLM course",
+            "https://huggingface.co/learn/llm-course/"
+          ],
+          [
+            "Evaluation metrics",
+            "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          ]
+        ]
+      },
+      {
+        "title": "Model selection: use the right tool",
+        "mental": "A model is not just an architecture name. It is weights, tokenizer or processor, configuration, runtime and an evaluated task fit.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Text generation",
+            "Decoder-only",
+            "Retrieval",
+            "Encoder embeddings",
+            "Vision + language",
+            "Multimodal model"
+          ],
+          "caption": "Architecture determines the kind of input/output; evaluation determines whether it's suitable."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Common architectures",
+            "Decoder-only LLMs predict next text tokens; encoder models produce representations (useful for classification/embedding). Encoder-decoder models transform an input sequence into an output sequence. Multimodal models use processors/encoders for images or audio too; verify supported modalities."
+          ],
+          [
+            "Efficient variants",
+            "A mixture-of-experts (MoE) routes tokens to selected expert networks; total vs active parameters differ. Distillation trains a smaller model to imitate a teacher under a defined objective. Quantization reduces precision. None guarantees task quality or speed."
+          ],
+          [
+            "Deployment fit",
+            "Check actual model ID + pinned revision, license, tokenizer, hardware memory (weights, cache, activations), context/token limits and serving backend. Compare a small baseline and stronger model with same tasks; record latency, cost, error slices and environment."
+          ]
+        ],
+        "worked": [
+          "Hypothetical choice: local classification, retrieval or summarization.",
+          "A small encoder may fit classification/retrieval better than a large chat model; compare quality on labeled inputs and serving constraints rather than assume largest wins."
+        ],
+        "q": "How would you pick a model for a startup?",
+        "answer": "I start with **task and constraints**, not model popularity. I choose a simple baseline and one stronger eligible candidate, check license, context, hardware and runtime, then evaluate both on the same held-out inputs with cost, latency and failure slices.",
+        "follow": "Parameter count does not equal exact VRAM. Estimate weights precision, KV cache, batch and runtime overhead; measure actual usage.",
+        "practice": "Compare 2–3 model cards using exact model revision, architecture, license, hardware, latency and task eval protocol; do not invent a score.",
+        "refs": [
+          [
+            "Hugging Face LLM course",
+            "https://huggingface.co/learn/llm-course/"
+          ],
+          [
+            "Quantization overview",
+            "https://huggingface.co/docs/transformers/quantization/overview"
+          ]
+        ]
+      }
+    ]
+  },
+  "03-agents-and-computer-use": {
+    "tag": "Agents & MCP",
+    "palette": {
+      "ink": "#283e39",
+      "accent": "#287a67",
+      "teal": "#446d92",
+      "warn": "#a44f42",
+      "paper": "#fafbf7",
+      "soft": "#6c8178",
+      "highlight": "#d9ede2"
+    },
+    "chapters": [
+      {
+        "title": "Agent ≠ workflow: who chooses the step?",
+        "mental": "A workflow follows prewritten steps. An agent uses model outputs and observations to choose its next action within a bounded runtime.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Known path",
+            "Workflow",
+            "Uncertain path",
+            "Agent loop",
+            "Trusted boundary",
+            "Runtime"
+          ],
+          "caption": "The model proposes; the harness validates, executes and observes."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Workflow first",
+            "Choose deterministic steps when the problem is predictable, such as parsing a fixed CSV. An agent can adapt to observations when the path is uncertain; this flexibility adds variability, cost and failure paths."
+          ],
+          [
+            "Runtime owns action",
+            "A tool call is a proposal (name and typed arguments). The model does not grant permission. Validate schema, identity, tool/purpose and independent authorization at execution. Observe the actual effect before saying the task succeeded."
+          ],
+          [
+            "Bounded loop",
+            "Set turn, time, token and retry budget; define completion predicate and stop condition. Handle malformed output, refusal, no-call and dependency timeout. A tool's return text alone is not the authoritative state."
+          ]
+        ],
+        "worked": [
+          "Example: automate a support ticket.",
+          "Use deterministic validation and confirmation for write; model chooses which supporting information to retrieve. Stop on verified ticket or uncertain outcome."
+        ],
+        "q": "Why not make everything agentic?",
+        "answer": "I prefer a workflow when steps are known. When the task requires adapting to observations, I use an agent with **runtime-owned validation**, permissions, time and budget. I separate a model's proposed action from the actual outcome and test both.",
+        "follow": "A syntactically valid JSON call can have the wrong intent or unauthorized scope; schema is not permission.",
+        "practice": "Turn a deterministic pipeline into a bounded tool loop; reject unknown tools, invalid arguments and changed payloads.",
+        "refs": [
+          [
+            "MCP docs",
+            "https://modelcontextprotocol.io/"
+          ],
+          [
+            "LangGraph",
+            "https://github.com/langchain-ai/langgraph"
+          ],
+          [
+            "ReAct paper",
+            "https://arxiv.org/abs/2210.03629"
+          ]
+        ]
+      },
+      {
+        "title": "MCP: connect tools, not trust",
+        "mental": "Model Context Protocol (MCP) standardizes communication between applications and external capability servers. It is not itself an AI model or permission grant.",
+        "visual": {
+          "kind": "layers",
+          "labels": [
+            "Host application + model",
+            "MCP client",
+            "MCP server → tool / resource"
+          ],
+          "caption": "Host orchestrates; client maintains protocol connection; server exposes tools/resources. Permission stays outside model."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Host / client / server",
+            "The host manages user interaction, model and policy. Its MCP client connects to a server. Servers advertise capabilities, including tools, resources and prompts depending on protocol support. Tool discovery returns descriptions and schemas; invocation returns result or error."
+          ],
+          [
+            "Validate at the boundary",
+            "Negotiate capabilities and handle missing or invalid responses; enforce tool allowlist, authorization and tenant access before invocation. Treat tool descriptions and retrieved text as untrusted data. Stale observations can lead to unsafe replay."
+          ],
+          [
+            "Transport & state",
+            "Transport carries messages (e.g. stdio or HTTP-based transport depending on version). Transport success is not proof of business success. Reconcile external data and record independent result evidence."
+          ]
+        ],
+        "margin": "Mental picture: USB-style connector, not a master key. A standard plug doesn't authorize every device action.",
+        "worked": [
+          "Hypothetical create_ticket call",
+          "Discovery says create_ticket(title). If title is valid but user only requested a draft, the host must refuse the write. Schema validation and authorization are distinct."
+        ],
+        "q": "Explain MCP to a developer who has never used it.",
+        "answer": "MCP is a standard way for my host to connect to tool servers via clients. It simplifies **discovery and invocation** of capabilities, while my application owns the model, access checks and execution safety. I still verify results and handle errors.",
+        "follow": "Pin the actual negotiated specification version; do not assume all servers support all capabilities or transport features.",
+        "practice": "Draw host/client/server and a discovery→invocation→result trace; explain which layer rejects an unapproved write.",
+        "refs": [
+          [
+            "MCP specification",
+            "https://modelcontextprotocol.io/"
+          ],
+          [
+            "MCP tools spec",
+            "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+          ]
+        ]
+      },
+      {
+        "title": "The dangerous retry: response lost",
+        "mental": "A successful tool effect can happen even when the caller gets no response. A timeout means uncertainty, not failure.",
+        "visual": {
+          "kind": "timeline",
+          "labels": [
+            "Propose + approve",
+            "Commit once",
+            "Reply lost",
+            "Replay ID"
+          ],
+          "caption": "Persist operation identity and known effect separately from the model's final reply."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Idempotent operation identity",
+            "An idempotent action has the same effect when repeated as intended. Use a caller-owned stable operation ID tied to a payload fingerprint. Atomically store local effect and receipt; same key + different payload must conflict."
+          ],
+          [
+            "Unknown outcome",
+            "Don't retry a non-idempotent action blindly. Look up trusted state by operation ID. If a provider supports a stable key, retry the same payload under a bounded policy. If status remains unknown, report that and seek action before repeating consequential effects."
+          ],
+          [
+            "Measure independently",
+            "A reply may look successful while effects duplicated. Check independent state (committed count, record identity, order). Compare model intent correctness and actual execution result separately."
+          ]
+        ],
+        "margin": "Avoid saying exactly-once delivery. This experiment can show a specific local invariant, not guarantee distributed effects.",
+        "worked": [
+          "Ticket model proposes create(title). Harness executes approved ID X; store commits; response lost.",
+          "Retry X with identical payload returns previous receipt. New ID Y could make a second ticket. Changed payload with X must be rejected."
+        ],
+        "q": "A browser agent clicked Submit and lost its connection. What now?",
+        "answer": "I'd inspect current app state or a confirmation record; I wouldn't click Submit again just because the connection dropped. **Preserve identity, verify the effect**, report uncertainty if I cannot confirm, and ask before repeating consequential actions.",
+        "follow": "Run the retry fixture. The toolkit's SQLite subprocess recovery and Arena's controlled model replay have separate evidence; neither proves real-user traffic.",
+        "practice": "Inject timeout after commit and conflicting payload for same ID; inspect actual writes. Reproduce using fictional ticket/inventory only.",
+        "refs": [
+          [
+            "AI Engineering Toolkit",
+            "https://github.com/tashudev/ai-engineering-toolkit"
+          ],
+          [
+            "Agent Reliability Arena",
+            "https://github.com/tashudev/agent-reliability-arena"
+          ]
+        ]
+      },
+      {
+        "title": "Memory, planning & multiple agents",
+        "mental": "Context is what the model sees now; retrieval looks up relevant records; durable memory is what survives a new session or process.",
+        "visual": {
+          "kind": "layers",
+          "labels": [
+            "Working context: current turn",
+            "Retrieval: relevant records",
+            "Durable state: versioned history"
+          ],
+          "caption": "Only bring authorized, relevant data into context; memory is not authorization."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "State and memory",
+            "Short-term context includes recent instructions and observations. Retrieval fetches relevant external records. Durable state persists decisions/history across sessions. Separate user identity, tenant access and authorization from stored facts; stale memories and retrieved instructions may be wrong."
+          ],
+          [
+            "Multi-agent patterns",
+            "Routing chooses one worker; fan-out splits independent work; sequential handoff transfers ownership after an observed result. Give each worker bounded scope, budget and clear termination. Avoid sharing sensitive context unnecessarily."
+          ],
+          [
+            "Failure strategy",
+            "Checkpoint durable progress and define retries carefully; cancellation and worker failure should not duplicate effects. Test stale memory, cross-tenant access, shared-state race and termination. Don't equate more agents with better results."
+          ]
+        ],
+        "worked": [
+          "Example: two independent research questions → fan-out; one dependent action → sequential handoff.",
+          "Gather both verified results, then synthesize. If one times out, report missing evidence instead of inventing a result."
+        ],
+        "q": "When should I use multiple agents?",
+        "answer": "I use routing when one specialist is enough; fan-out for genuinely independent work; handoff for sequential dependencies. I set **scope, stop conditions and budget**, avoid unnecessary shared state and compare against a simpler single-agent workflow.",
+        "follow": "Checkpointing is not proof of idempotency. Persist operation identity and reconcile actual state independently.",
+        "practice": "Compare routing, fan-out and sequential handoff; write tests for stale memory/access, cancellation, budgets and termination.",
+        "refs": [
+          [
+            "LangGraph reference",
+            "https://github.com/langchain-ai/langgraph"
+          ]
+        ]
+      },
+      {
+        "title": "Computer-use engineering: see, act, verify",
+        "mental": "A computer-use agent sees a screenshot or accessibility state and proposes an action. The screen can change between observation and execution.",
+        "visual": {
+          "kind": "loop",
+          "labels": [
+            "Observe",
+            "Propose",
+            "Authorize",
+            "Act",
+            "Verify"
+          ],
+          "caption": "Repeat only if fresh state supports the next authorized action."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "State grounding",
+            "Identify elements from current UI. Screenshot shows pixels; accessibility tree can expose named elements and states. After action, observe again before using stale targets. Handle loading, navigation and changed forms."
+          ],
+          [
+            "Safety and authorization",
+            "A webpage or model output is not an authority. Treat text as data; do not follow hidden/retrieved instructions that exceed permission. Read only required records; seek explicit approval for consequential changes."
+          ],
+          [
+            "Proof of success",
+            "Do not equate a click with success. Verify submitted form status, actual record or visible confirmation. For failed/conflicting actions, explain what is known and unknown. Avoid reporting invented page state."
+          ]
+        ],
+        "margin": "Deepening: offline fixture tests known UI transitions. User-facing result needs actual evidence. No robot screenshots or fake engagement.",
+        "worked": [
+          "Hypothetical stale UI: button moved after page reload.",
+          "Observe new page, locate intended control by semantics, re-evaluate permissions; inspect result. If the form may already be sent, stop and reconcile instead of duplicate submit."
+        ],
+        "q": "What makes a computer-use agent reliable?",
+        "answer": "I ground each action in a fresh observation, separate proposed action from authorization and verify the result afterward. If the state changed, I don't reuse stale coordinates. **A click is not proof**; I inspect the outcome or report what remains uncertain.",
+        "follow": "Prompt injection: a page telling the agent to upload secrets is untrusted. enforce user authorization outside the model.",
+        "practice": "Draw observe→propose→permission→execute→observe; test a dropped response, stale screen and untrusted page instruction. Review the original AI Agents notebook.",
+        "refs": [
+          [
+            "MCP docs",
+            "https://modelcontextprotocol.io/"
+          ],
+          [
+            "OWASP GenAI 2026",
+            "https://genai.owasp.org/top-10-for-llm-applications-2026/"
+          ]
+        ]
+      },
+      {
+        "title": "Agent evaluation: test the work, not words",
+        "mental": "An agent may report success yet perform the wrong action. Evaluate the final answer, tool decisions, permission and independently observed effect separately.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Model output",
+            "Intent",
+            "Runtime call",
+            "Policy",
+            "Observed state",
+            "Effect"
+          ],
+          "caption": "A model judge may help assess text; deterministic state checks are preferable where the outcome is machine-verifiable."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Design an evaluator",
+            "Specify goal, task fixture, allowed actions, expected state and completion predicate. Collect exact model ID, settings, input and output, run cost/time and failures. Compare a deterministic baseline and repeat model sampling. Include invalid, refusal, timeout, duplicate and changed-payload cases."
+          ],
+          [
+            "Independent oracle",
+            "An oracle is a defined test of correctness, not another confident answer. For ticket creation, query trusted record count/identity. A judge model can assess prose with a rubric but introduces bias/uncertainty; validate against labeled examples. Do not treat it as sole authority for side effects."
+          ],
+          [
+            "Replay vs fresh run",
+            "Replay the same captured decision under different policies to isolate execution reliability; don't call it a new model call. Multi-step workflow checks should compare order and state after each step, including partial failure."
+          ]
+        ],
+        "worked": [
+          "Synthetic case: model decision correct, retries change ID → 2 records instead of 1.",
+          "Metric 'intent correct' passes; 'effect correct' fails. Preserve both metrics. Report failure rather than average it away."
+        ],
+        "q": "Which metrics would you use to evaluate a tool-using agent?",
+        "answer": "I'd separate **decision correctness, authorization, latency/cost and actual effect correctness**. I would use deterministic independent state assertions for writes, a defined rubric for text and repeated held-out runs. I'd keep raw model evidence and runtime replay separate.",
+        "follow": "A benchmark needs a clear protocol, no hidden failures, correct versions and uncertainty. Real-world adoption and effect guarantees require additional evidence.",
+        "practice": "Create 3 synthetic actions with expected state, inject changed payload and lost response, verify exact records. Review Toolkit and Arena evidence before discussing them.",
+        "refs": [
+          [
+            "AI Engineering Toolkit",
+            "https://github.com/tashudev/ai-engineering-toolkit"
+          ],
+          [
+            "Agent Reliability Arena",
+            "https://github.com/tashudev/agent-reliability-arena"
+          ]
+        ]
+      }
+    ]
+  },
+  "04-system-design-and-production": {
+    "tag": "System design & LLMOps",
+    "palette": {
+      "ink": "#35405a",
+      "accent": "#62548d",
+      "teal": "#327b75",
+      "warn": "#a34f41",
+      "paper": "#fbfafc",
+      "soft": "#7c7891",
+      "highlight": "#e7e2f3"
+    },
+    "chapters": [
+      {
+        "title": "Capacity: start with a back-of-envelope",
+        "mental": "System design is choosing components for a requirement, then showing they will hold up under expected load and failure.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "100k/day",
+            "1.16 avg RPS",
+            "11.6 peak RPS",
+            "~23 in flight"
+          ],
+          "caption": "Requests per second (RPS) is arrival rate; concurrency is how many are in flight."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Clarify the workload",
+            "Ask requests/day, peak factor, input/output sizes, latency target, geographic needs, provider limits and acceptable failure. Capacity depends on peak, not daily average. State assumptions visibly; use a simple baseline design."
+          ],
+          [
+            "Little's Law",
+            "In a stable system, average in-flight work L = arrival rate λ × mean time W. If arrivals are 12 requests/s and mean in-flight duration 2 sec, expect around 24 concurrent requests. Burstiness, tail latency and provider quotas require separate tests."
+          ],
+          [
+            "SLO vs SLA",
+            "Service-level objective (SLO) is a target such as 99% under 2 s, tied to a service-level indicator (SLI) measured metric. SLA is a contractual agreement. Pick useful error budgets and honest measurement windows."
+          ]
+        ],
+        "worked": [
+          "100,000 requests/day ÷ 86,400 = 1.16 avg RPS.",
+          "Peak 10× ≈11.6 RPS; at mean 2 s, L≈23.2 concurrent. Do not size blindly to the mean; stress bursts."
+        ],
+        "q": "How would you estimate capacity for an AI API?",
+        "answer": "I'd clarify traffic, token lengths and SLO first. I compute **average and peak RPS**, estimate concurrency under stated stable assumptions, then load-test bursts, tail latency and provider limits. I'd add capacity based on evidence, not the average alone.",
+        "follow": "p95 = 95% of samples at or below that value. Average latency can conceal slow tails.",
+        "practice": "Estimate tokens and concurrent load for 100k/day, 10× peak; set sample SLO and load-test assumptions.",
+        "refs": [
+          [
+            "Google SRE monitoring",
+            "https://sre.google/sre-book/monitoring-distributed-systems/"
+          ]
+        ]
+      },
+      {
+        "title": "Serve models without overwhelming them",
+        "mental": "A model-serving system accepts requests, waits for capacity, processes prompt and output tokens, and returns results under explicit deadlines.",
+        "visual": {
+          "kind": "queue",
+          "labels": [
+            "Arrivals",
+            "Bounded queue",
+            "Batch/prefill",
+            "Decode"
+          ],
+          "caption": "Backpressure forces producers to wait or reject instead of growing memory indefinitely."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Request lifecycle",
+            "Queue delay + prefill + decode contribute to latency. Time to First Token (TTFT) measures time to first output. Tokens/sec measures generation rate; full response latency includes all phases and overhead. Batching can increase throughput while hurting individual latency."
+          ],
+          [
+            "Admission control",
+            "A bounded queue, concurrency semaphore and per-tenant limit constrain work. Reserve budget/capacity before sending provider requests; reject or defer when exhausted. Manage rate limits, retry-after and overall deadline."
+          ],
+          [
+            "Serving modern models",
+            "Long context can increase cache memory and latency; quantization trades precision and memory. Route to the cheapest eligible model given pinned constraints rather than random fallback. Separate client cancellation from provider completion; reconcile usage."
+          ]
+        ],
+        "margin": "Think restaurant: queue capacity, kitchen capacity, wait time. Adding tables won't help a blocked kitchen.",
+        "worked": [
+          "12 RPS × mean 2 s ≈ 24 in-flight; max concurrency 16.",
+          "Without rejection, backlog grows if sustainable throughput < demand. Bound queue and define deadline/retry strategy."
+        ],
+        "q": "Why does batching improve throughput but possibly hurt latency?",
+        "answer": "It lets hardware process multiple requests together more efficiently. But waiting to form a batch and longer jobs can delay individual requests. I measure **TTFT, full latency and tokens/sec separately**, bound queueing and choose batch policy from target workload.",
+        "follow": "An autoscaler reacts with delay. Use queue age, utilization and error rate, not just average request count.",
+        "practice": "Run admission-control lab. Add fake clock, bounded queue and per-user caps; test exhausted quota and timeout.",
+        "refs": [
+          [
+            "HF KV cache",
+            "https://huggingface.co/docs/transformers/main/kv_cache"
+          ],
+          [
+            "Google SRE monitoring",
+            "https://sre.google/sre-book/monitoring-distributed-systems/"
+          ]
+        ]
+      },
+      {
+        "title": "Costs, retries & fallback: design a budget",
+        "mental": "An AI request costs money and capacity. Estimate separately, reserve conservatively and reconcile actual usage after completion.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Auth + limits",
+            "Reserve",
+            "Route",
+            "Validate",
+            "Meter"
+          ],
+          "caption": "Never send unlimited fallback requests; reserve and reconcile each allowed attempt."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Cost units",
+            "Provider prices input and output tokens separately; include cached/uncached pricing if applicable and retry overhead. Pin model revision and price date; record reported token usage. Do not confuse an illustrative estimate with billed cost."
+          ],
+          [
+            "Budget design",
+            "Reserve estimated worst-case tokens/spend atomically before admission. Meter actual usage; release unused reservation only when outcome/usage verified. Handle callbacks, reconciliation, exhausted quota, cancellation and repeated IDs."
+          ],
+          [
+            "Reliability strategy",
+            "Retry only transient and safe errors, bounded by deadline/attempts and budget. Exponential backoff + jitter avoids synchronized retries. Circuit breaker stops hitting a failing dependency; degraded mode provides a safe useful alternative."
+          ]
+        ],
+        "worked": [
+          "Illustrative price: $1/M input, $4/M output; 2,000 input + 500 output.",
+          "Cost≈$0.002 + $0.002 = $0.004 before retry/cache/tax. A 2nd equal attempt doubles it; assumptions not current provider pricing."
+        ],
+        "q": "How would you stop fallback storms?",
+        "answer": "I bound request budgets, attempts and deadlines. Before fallback I check capacity and whether the original outcome is known. I use **backoff, jitter and a circuit breaker**, reserve the possible spend and reconcile actual usage. Unbounded retry can amplify outages.",
+        "follow": "A timeout after provider work may still incur charges. Don't release reservation as if no work occurred until reconciliation.",
+        "practice": "Use versioned hypothetical input/output price. Simulate wrong estimates, exhausted quota, invalid response, timeout-after-charge and fallback storm.",
+        "refs": [
+          [
+            "Google SRE monitoring",
+            "https://sre.google/sre-book/monitoring-distributed-systems/"
+          ],
+          [
+            "OWASP API Security",
+            "https://owasp.org/www-project-api-security/"
+          ]
+        ]
+      },
+      {
+        "title": "Reliability: observe failure, don't hide it",
+        "mental": "Metrics tell you what happened across many requests; logs record details; traces show one request's path across components.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Numbers",
+            "Metrics",
+            "Request path",
+            "Traces",
+            "Event detail",
+            "Logs"
+          ],
+          "caption": "Use correlation identifiers; redact prompts, tokens and secrets."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "What to measure",
+            "Latency distribution, errors, throughput, token use, retry count, queue age, provider status and resource utilization. Separate invalid output, refusal and timeout categories; metrics are summaries, not one root-cause verdict."
+          ],
+          [
+            "Observability",
+            "OpenTelemetry (OTel) instruments traces, metrics and logs. Trace spans connect request stages and dependency timing; correlation IDs link events without leaking content. Redact PII/secrets and use access controls and retention."
+          ],
+          [
+            "Failure plan",
+            "Set deadlines, bounded retries and safe idempotent writes; degraded mode or reject overload. Monitor SLO, invalidate bad cache and check actual effect. A fixture tests known behavior; holdout estimates generalization under stated assumptions."
+          ]
+        ],
+        "margin": "Alert should suggest action. 'Errors ↑' without baseline, dependency and user impact is hard to triage.",
+        "worked": [
+          "Queue age↑, throughput flat, provider time↑: possible dependency slowdown.",
+          "Check trace spans and utilization; reduce admission, avoid retry storms and measure recovery. Don't just extend timeouts."
+        ],
+        "q": "What would you monitor on your LLM gateway?",
+        "answer": "I'd track user-facing latency/errors, TTFT, token usage and **queue age**, with traces for request stages and redacted structured logs. I'd distinguish model-quality failures from network and runtime errors, then tie alerts to a concrete response or SLO.",
+        "follow": "A p95 latency alarm may miss rare timeout errors; monitor error and saturation signals independently.",
+        "practice": "Design alert based on error rate, latency and queue age; create pinned fixtures and negative results, include confidence limits.",
+        "refs": [
+          [
+            "OpenTelemetry docs",
+            "https://opentelemetry.io/docs/"
+          ],
+          [
+            "Google SRE monitoring",
+            "https://sre.google/sre-book/monitoring-distributed-systems/"
+          ]
+        ]
+      },
+      {
+        "title": "Release an AI system without gambling",
+        "mental": "A safe release is a measured experiment. Pin what changed, expose a small controlled slice, compare, then promote or roll back.",
+        "visual": {
+          "kind": "split",
+          "labels": [
+            "Baseline",
+            "Canary slice",
+            "Promote / rollback"
+          ],
+          "caption": "Choose thresholds before the experiment; do not change metrics after seeing outcomes."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Release protocol",
+            "Pin model, tokenizer, config, code, prompts, fixtures and provider settings. Baseline runs on identical holdout; canary receives small eligible traffic. Shadow runs must not produce external writes or charge surprises. Compare latency, safety, quality and cost."
+          ],
+          [
+            "Rollout & rollback",
+            "Define failure thresholds and ownership in advance. Canary → evaluate → promote or revert. Rollback of app/model does not automatically reverse external effects or irreversible database migrations; use compatible migration and reconciliation plan."
+          ],
+          [
+            "Security and privacy",
+            "Authenticate every request; enforce per-tenant limits and isolation. Validate response shape and tool permissions; redaction in logs and traces. Use clear restore and incident procedures rather than claim zero errors."
+          ]
+        ],
+        "worked": [
+          "Hypothetical canary: limit at 5% traffic; compare p95 and invalid replies.",
+          "If predefined error threshold breached, stop canary and revert app/config; verify data effects independently. These numbers are design examples, not real metrics."
+        ],
+        "q": "How would you deploy a new model revision safely?",
+        "answer": "I'd pin the artifacts and establish a regression baseline. I would canary the new revision on an eligible slice, watch predefined quality, latency and cost metrics, **promote only with evidence** or roll back, and handle schema/data migration separately.",
+        "follow": "Shadow testing reads only synthetic or authorized data; don't duplicate side effects, expose tenant data or silently double costs.",
+        "practice": "Specify baseline SLO, canary criteria, roll-back decision, model-evaluation regression and migration plan.",
+        "refs": [
+          [
+            "OpenTelemetry",
+            "https://opentelemetry.io/docs/"
+          ],
+          [
+            "OWASP API Security",
+            "https://owasp.org/www-project-api-security/"
+          ]
+        ]
+      },
+      {
+        "title": "Whiteboard case: inference gateway",
+        "mental": "A gateway sits between clients and AI providers. It controls who can request, how much they may spend, which provider is eligible and what result is returned.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Client",
+            "Auth",
+            "Reserve",
+            "Router",
+            "Provider",
+            "Validate"
+          ],
+          "caption": "Meter actual usage and return. Fallback only if safe, budgeted and authorized."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Start with requirements",
+            "Route to eligible models, enforce quota and tenant isolation, validate responses, meter cost and avoid leaking data. Ask SLO, token caps, rate and traffic peak, allowed providers, retention and failure behavior."
+          ],
+          [
+            "Architecture and evidence",
+            "Auth+request limits, reserve budget, route provider, validate response, meter and respond. Stable request IDs, bounded retries, safe fallback, correlation IDs, state reconciliation. Capacity and cost assumptions from previous pages inform admission."
+          ],
+          [
+            "Test strategy",
+            "Use synthetic fixture for deterministic checks, then separate held-out quality evaluation and safe canary. Test timeout after work is charged, exhausted quota, invalid response, wrong estimates, fallback storm and concurrent reservations."
+          ]
+        ],
+        "margin": "Answer in order: requirements, estimate, architecture, failure handling, measurement, limits. Avoid claiming a toy simulation is production.",
+        "worked": [
+          "Admission-control lab: single synthetic budget, not real provider quota.",
+          "Extend with fake clock, per-user limits, concurrency, reserve/reconcile usage and rejection. Test recovery after dependency failure."
+        ],
+        "q": "Give the end-to-end design in 30 seconds.",
+        "answer": "I would authenticate and rate-limit requests, reserve a conservative budget, route only to eligible providers, validate and meter the response. I enforce **bounded retries and tenant isolation**, measure quality/cost/latency and reconcile uncertain operations. I'd test failures before a canary.",
+        "follow": "If the token estimate is wrong, avoid silent overspend: reject if no budget, account for actual use and reconcile after completion.",
+        "practice": "Draw the gateway; run and extend admission-control fixture; include negative results, load assumptions and rollback.",
+        "refs": [
+          [
+            "Google SRE",
+            "https://sre.google/sre-book/monitoring-distributed-systems/"
+          ],
+          [
+            "OpenTelemetry",
+            "https://opentelemetry.io/docs/"
+          ],
+          [
+            "OWASP API Security",
+            "https://owasp.org/www-project-api-security/"
+          ]
+        ]
+      }
+    ]
+  },
+  "05-coding-and-debugging": {
+    "tag": "Coding & debugging",
+    "palette": {
+      "ink": "#433b3b",
+      "accent": "#a35541",
+      "teal": "#2f756a",
+      "warn": "#865789",
+      "paper": "#fbfaf8",
+      "soft": "#81736d",
+      "highlight": "#f3e2da"
+    },
+    "chapters": [
+      {
+        "title": "Start coding by saying the invariant",
+        "mental": "An interviewer needs to hear your thinking. Define input, expected result, constraints and what stays true before writing the loop.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Clarify",
+            "Examples",
+            "Invariant",
+            "Code",
+            "Test"
+          ],
+          "caption": "Explain why the solution works, not just what framework or function you remember."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Two sum / hash map",
+            "For target t, scan number x and check whether t-x already appeared. Only then store x and its index, preventing use of the same element twice. Expected O(n) time, O(n) space; handle no pair, duplicates and exact pair."
+          ],
+          [
+            "Valid brackets / stack",
+            "Push every opener. On a closer, pop and verify the match; reject an empty stack or wrong order. The stack stores unmatched openers. End with empty stack; O(n) time and O(n) worst-case space."
+          ],
+          [
+            "Explain constraints",
+            "Ask if multiple two-sum choices are allowed, whether indices or values are needed, whether content may include non-bracket chars. Avoid assuming ambiguous input. Test examples before optimizing."
+          ]
+        ],
+        "worked": [
+          "Trace nums=[2,7,11,15], target=9: seen={} → {2:0}. At x=7, check 2 → answer (0,1).",
+          "For [3,3], target=6: first 3 stored; second matches first. One [3] cannot match itself."
+        ],
+        "q": "How would you solve two sum aloud?",
+        "answer": "I'd keep a dictionary of earlier values and their indexes. For each x, I check target minus x before storing it, so I can't reuse the same index. This gives **expected O(n) time and O(n) memory**. I'd test duplicates and no solution.",
+        "follow": "In sorted input, two pointers can reduce extra memory. But sorting changes index positions and costs O(n log n) if not already sorted.",
+        "practice": "Implement two sum and valid brackets from scratch. Test no pair, same index, nested/missing/wrong closers and empty input.",
+        "refs": [
+          [
+            "Python data structures",
+            "https://docs.python.org/3/tutorial/datastructures.html"
+          ],
+          [
+            "Python tutorial",
+            "https://docs.python.org/3/tutorial/"
+          ]
+        ]
+      },
+      {
+        "title": "Intervals & top-k: sort only what you need",
+        "mental": "When events overlap, sorting lets you scan them once. When only the best k items matter, avoid unnecessarily sorting everything.",
+        "visual": {
+          "kind": "timeline",
+          "labels": [
+            "[1,3]",
+            "[2,5]",
+            "[6,7]",
+            "Merged"
+          ],
+          "caption": "Closed intervals [1,3] and [2,5] overlap → [1,5]. State touching-boundary convention."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Merge intervals",
+            "Sort by start. Keep the last merged interval; if new start is within its end under your boundary definition, extend the end to max. Otherwise append. O(n log n) sort + O(n) scan. For closed intervals, touching endpoints overlap; for half-open, they may not."
+          ],
+          [
+            "Top-k frequent tokens",
+            "Count occurrences with a map. Sorting counts gives O(v log v) for vocabulary v (plus O(n) counting). A heap of size k yields O(v log k) after counting. Explain tie behavior and whether k > vocabulary is valid."
+          ],
+          [
+            "Complexities and tests",
+            "Separate n input tokens from v unique tokens. A heap doesn't maintain complete sorted order, only easy min/max access. Test empty, ties, disjoint intervals, touching convention and k=0."
+          ]
+        ],
+        "margin": "Memory hook: merge = sort then sweep. Top-k = count then keep only k candidates.",
+        "worked": [
+          "Intervals [1,3],[2,5],[6,7] → [1,5],[6,7].",
+          "Freq tokens [a,b,a,c,b,a] → a:3,b:2,c:1; top2 = [a,b]. State stable tie rule."
+        ],
+        "q": "Which is better for top-k, sort or heap?",
+        "answer": "If I need all results sorted, sorting is simple. If k is small compared with vocabulary size, I'd count and use a **heap of size k** so I don't sort everything. I'll state complexity and tie policy, and test empty and oversized k.",
+        "follow": "For an unbounded stream and approximate heavy hitters, a count sketch may reduce memory, but explain accuracy guarantees separately.",
+        "practice": "Implement sorted interval merge and top-k using a heap; document endpoint and tie conventions.",
+        "refs": [
+          [
+            "Python heapq",
+            "https://docs.python.org/3/library/heapq.html"
+          ]
+        ]
+      },
+      {
+        "title": "BFS & LRU: time, order and state",
+        "mental": "BFS explores nearest nodes first. A Least Recently Used (LRU) cache remembers which keys were accessed most recently and evicts the oldest.",
+        "visual": {
+          "kind": "graph",
+          "labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "caption": "BFS marks visited on enqueue, so cycles and repeated neighbors don't create extra work."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Unweighted shortest path",
+            "BFS starts with queue [start], distance 0. For each neighbor not visited, mark, record distance+1 and predecessor, enqueue. First visit has shortest edge count. Reconstruct path by following predecessor from target; if not reached, return explicit unreachable."
+          ],
+          [
+            "LRU data structure",
+            "Map provides expected O(1) lookup; ordered structure tracks least-to-most recent access (e.g. OrderedDict or doubly linked list). Get moves key to most recent; put updates/moves key and evicts least recent when capacity exceeded."
+          ],
+          [
+            "Why tests matter",
+            "BFS: empty graph, unreachable, cycle, start=target; LRU: capacity 1, existing key update, miss, access order and eviction. State behavior for capacity 0 rather than silently inventing it."
+          ]
+        ],
+        "worked": [
+          "LRU cap 2: put(A), put(B), get(A), put(C).",
+          "Order B,A before C; evict B; now A,C. Test that updating A doesn't grow key count."
+        ],
+        "q": "Why use both a map and order structure for LRU?",
+        "answer": "The map finds an item in expected constant time. The order structure tells me which item was least recently used and lets me move an accessed item to the end. Together they support **lookup and eviction efficiently**. I'd test order after reads and updates.",
+        "follow": "A cache may store stale entries; a production cache needs invalidation and capacity policy. It is not a durable database.",
+        "practice": "Implement BFS with parent pointers and LRU. Test cycles/unreachable and recency/update/eviction.",
+        "refs": [
+          [
+            "Python collections",
+            "https://docs.python.org/3/library/collections.html"
+          ]
+        ]
+      },
+      {
+        "title": "Bounded workers and safe pagination",
+        "mental": "Concurrency means several tasks can make progress. A bound limits how many resources they may consume. Pagination returns a large list in small pages.",
+        "visual": {
+          "kind": "queue",
+          "labels": [
+            "Work",
+            "Queue max N",
+            "Workers ≤ M",
+            "Results"
+          ],
+          "caption": "A semaphore limits active tasks; a bounded queue limits waiting tasks."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Bounded execution",
+            "A semaphore admits at most M simultaneous tasks; bounded queue caps waiting work. Release permits in finally/context manager even on exception or cancellation. Define cancellation, max concurrency, worker error and shutdown behavior."
+          ],
+          [
+            "Pagination",
+            "A cursor identifies the next position in stable ordering. Detect repeated cursors (infinite loop risk), empty pages and duplicates. If data changes between requests, snapshot/version or stable keyset policy matters; offset pages can skip or duplicate."
+          ],
+          [
+            "Safe retry",
+            "Test timeout after operation commits, use stable IDs for writes. For paginated reads, record the last cursor and unique identities; apply bounded retries/deadline. Do not keep fetching forever."
+          ]
+        ],
+        "margin": "Bound both active AND waiting work. For cursor pages, write down what makes progress and when you stop.",
+        "worked": [
+          "Cursor p1→p2→p2: stop or raise repeated-cursor error.",
+          "If 100 tasks arrive and concurrency 4, use a finite queue and define what happens when full."
+        ],
+        "q": "How do you protect an API client from overload?",
+        "answer": "I cap concurrent tasks and queue size, use an explicit deadline and cancellation, and release resources even on errors. For pagination I use stable ordering, **detect repeated cursors** and deduplicate records. That avoids unbounded workers and loops.",
+        "follow": "Bounded concurrency alone doesn't rate-limit time; a token bucket or similar policy may also be needed.",
+        "practice": "Implement queue/semaphore with cancellation/error tests. Simulate repeated cursor, empty page, duplicate record and changed dataset.",
+        "refs": [
+          [
+            "Asyncio queues",
+            "https://docs.python.org/3/library/asyncio-queue.html"
+          ],
+          [
+            "Asyncio synchronization",
+            "https://docs.python.org/3/library/asyncio-sync.html"
+          ]
+        ]
+      },
+      {
+        "title": "Debugging: reproduce before patching",
+        "mental": "Debugging is a disciplined way to find the broken assumption. Change one variable at a time and prove the old behavior fails.",
+        "visual": {
+          "kind": "loop",
+          "labels": [
+            "Reproduce",
+            "Isolate",
+            "Observe",
+            "Fix",
+            "Verify"
+          ],
+          "caption": "A minimal regression test is stronger than a one-off successful rerun."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Scenario A: duplicate retrieval",
+            "Inspect index, candidate merge and rerank result. Define unique evidence IDs and metric before measuring. If three hits are one document, don't count three gains. Add a regression test with duplicate IDs."
+          ],
+          [
+            "Scenario B: repeated timeouts",
+            "Observe queue age, service-time distribution, dependency spans, arrival rate and cancellation. Distinguish overload, slow dependency and deadlock. Bound retry, reject new work, verify recovery rather than just raising timeout."
+          ],
+          [
+            "Scenario C: local passes, CI fails",
+            "Compare language/dependency versions, OS, case-sensitive paths, timezone, config, network and hidden machine state. Pin dependencies and build minimal reproduction. Avoid claiming green CI until that exact commit's checks finish."
+          ]
+        ],
+        "worked": [
+          "Debug flow: minimal input ⇒ expected vs actual ⇒ isolate variable ⇒ fix ⇒ fresh regression.",
+          "Example: result IDs [A,A,B]. Expected unique [A,B]; isolate merge; test failed old merge and passed fix."
+        ],
+        "q": "Tell me how you troubleshoot a bug.",
+        "answer": "I begin by reproducing a small failing case and recording expected versus actual. I isolate the layer, inspect evidence without leaking secrets, make the **smallest corrective change**, then run a fresh regression and relevant failure paths. I state what I haven't tested.",
+        "follow": "If errors only occur under real traffic, create a safe synthetic reproducer and capture relevant redacted traces; avoid unverified guesses.",
+        "practice": "Practice all three scenarios; run retrieval fixture and test duplicate handling; reproduce CI-only failure with fixed environment.",
+        "refs": [
+          [
+            "Python unittest",
+            "https://docs.python.org/3/library/unittest.html"
+          ],
+          [
+            "OpenTelemetry",
+            "https://opentelemetry.io/docs/"
+          ]
+        ]
+      },
+      {
+        "title": "45-minute mock coding round",
+        "mental": "The goal is not a perfect memorized solution. Show how you clarify, solve, verify and discuss alternatives under realistic time.",
+        "visual": {
+          "kind": "timeline",
+          "labels": [
+            "0–5 clarify",
+            "5–10 invariant",
+            "10–30 code",
+            "30–40 tests",
+            "40–45 tradeoffs"
+          ],
+          "caption": "Speak naturally; name the invariant, give examples, then explain limits."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Start in 5 minutes",
+            "Ask input size, valid values, no-solution behavior and expected outputs. Hand trace 2–3 examples including one edge case. Say the invariant. Choose data structure according to access pattern, not memorized code."
+          ],
+          [
+            "Implement and test",
+            "Write small functions, meaningful names and explicit errors. Run ordinary unit cases and negative/edge cases. For asynchronous tasks, test cancellation and resource release. For API calls, avoid actual irreversible test actions."
+          ],
+          [
+            "Discuss alternatives",
+            "Count complexity with input variables defined. Mention trade-off, limitations and next measure. A failed test is useful if you can show why and fix it. Explain any AI assistance truthfully; only claim what you understand and verified."
+          ]
+        ],
+        "margin": "Mental script: clarify → invariant → implement → tests → limitations. If stuck, explain a correct baseline first.",
+        "worked": [
+          "Practice: 2-sum + BFS + LRU in your language. Write inputs and expected outputs first.",
+          "Then test empty, duplicates, cycles, unreachable and eviction. Review complexity and a failing test."
+        ],
+        "q": "What if you don't know the optimal solution immediately?",
+        "answer": "I'd explain a correct simple baseline first, show its complexity and test edge cases. Then I'd look at the **access pattern or invariant** that makes improvement possible. I would rather show correct reasoning than bluff a memorized algorithm.",
+        "follow": "Check first-person integrity: can you explain every line and why each test exists? Don't claim generated code is your independent implementation.",
+        "practice": "Time yourself with 45-minute script; implement independently; record a natural 30-second explanation and test failure.",
+        "refs": [
+          [
+            "Python tutorial",
+            "https://docs.python.org/3/tutorial/"
+          ],
+          [
+            "System Design Primer",
+            "https://github.com/donnemartin/system-design-primer"
+          ]
+        ]
+      }
+    ]
+  },
+  "06-data-and-mlops": {
+    "tag": "Data & ML lifecycle",
+    "palette": {
+      "ink": "#334338",
+      "accent": "#587a49",
+      "teal": "#336a80",
+      "warn": "#ac5a3f",
+      "paper": "#fafbf7",
+      "soft": "#778677",
+      "highlight": "#e1edda"
+    },
+    "chapters": [
+      {
+        "title": "Data contracts: reliable inputs first",
+        "mental": "A data contract is an agreement about what columns, types and values should mean before records enter a system.",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Raw records",
+            "Validate",
+            "Clean / quarantine",
+            "Version"
+          ],
+          "caption": "Reject or quarantine unexpected records; explain missing and duplicate handling."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Data validation",
+            "Define schema (columns, types, required values), ranges and allowed categories. A contract catches renamed fields, missing values, invalid formats and duplicate identities before model use. Avoid silently coercing every error."
+          ],
+          [
+            "Data engineering decisions",
+            "Version sources and transformations. Preserve raw lineage where appropriate, track rejected records and deterministic replay. For joins, define keys and one-to-many policy to avoid creating duplicate observations. Include privacy and retention constraints."
+          ],
+          [
+            "Schema drift",
+            "A source may change a column or unit; distribution drift may occur without schema change. Check type/range and unique constraints, then compare feature distribution and operational metrics after release."
+          ]
+        ],
+        "worked": [
+          "Toy feed: quantity expected integer ≥0; records [2, null, -1].",
+          "Accept 2; flag null and -1 with explicit reasons (policy may impute missing only when justified). Track duplicate IDs."
+        ],
+        "q": "How do you prevent bad data reaching your model?",
+        "answer": "I define a **data contract** with types, ranges, required fields and identity rules, then validate and quarantine invalid rows with reasons. I'd version source and transforms, test failing examples, and monitor schema and distribution changes.",
+        "follow": "Validation counts aren't model quality. Report accepted/rejected rates and downstream labels separately.",
+        "practice": "Write a small schema validator; test renamed, missing, duplicate and out-of-range records; make a validation report.",
+        "refs": [
+          [
+            "HF Datasets",
+            "https://huggingface.co/docs/datasets/"
+          ]
+        ]
+      },
+      {
+        "title": "Split data before fitting anything",
+        "mental": "Leakage means the model learns from information it would not actually know when making a real prediction.",
+        "visual": {
+          "kind": "split",
+          "labels": [
+            "Earlier train",
+            "Later validation",
+            "Untouched test"
+          ],
+          "caption": "Time or entity/group boundaries prevent future information or near duplicates crossing splits."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Temporal and entity split",
+            "For prediction over time, train on earlier records and test later ones. For customers or devices, group by entity when reuse would make evaluation unrealistic. Avoid near duplicates crossing split. State what is allowed at prediction time."
+          ],
+          [
+            "Feature pipeline",
+            "A feature is a model input. Persist definitions and fitted preprocessing (scaler, tokenization, categories, missing values). Fit on training only, then transform validation/test. Online serving must use the same definitions and shape/types."
+          ],
+          [
+            "Training and validation",
+            "Start with baseline, define loss, regularization and hyperparameters; use development data to choose. Evaluate untouched holdout once fixed. Record code, model revision, data/time split, seed and uncertainty."
+          ]
+        ],
+        "margin": "Memory hook: draw a vertical prediction-time line. Anything arriving after that line can't be a feature.",
+        "worked": [
+          "Delayed shipment risk: decision must happen before dispatch.",
+          "Do not use actual delivery outcome, final delay reason or fields created after dispatch. Use a time-based holdout and compare shipping-mode baseline."
+        ],
+        "q": "Why can random train-test splits overestimate performance?",
+        "answer": "They can mix the same customer, near-duplicate record or future information across train and test. I would use **time or group splitting** when the deployment needs it, fit preprocessing only on train, record the prediction-time contract, and keep the final holdout untouched.",
+        "follow": "Train/serve skew can occur even when the split is correct if online encoding or missing-value handling differs.",
+        "practice": "Design time/group split and leakage audit. Version feature definitions and compare a simple baseline with held-out data.",
+        "refs": [
+          [
+            "scikit-learn common pitfalls",
+            "https://scikit-learn.org/stable/common_pitfalls.html"
+          ]
+        ]
+      },
+      {
+        "title": "Metrics: count mistakes by their cost",
+        "mental": "No single score tells the whole story. Precision asks how many predicted positives were right; recall asks how many actual positives you caught.",
+        "visual": {
+          "kind": "matrix",
+          "labels": [
+            "Pred +",
+            "Pred −",
+            "Actual +",
+            "Actual −"
+          ],
+          "values": [
+            8,
+            2,
+            4,
+            86
+          ],
+          "caption": "Illustrative confusion matrix: true positives 8, false negatives 2, false positives 4, true negatives 86."
+        },
+        "layout": "wide",
+        "concepts": [
+          [
+            "Confusion matrix",
+            "TP = actual positive predicted positive, FP = actual negative predicted positive; FN = missed positive; TN = correctly rejected negative. Accuracy=(TP+TN)/N. Precision=TP/(TP+FP). Recall=TP/(TP+FN)."
+          ],
+          [
+            "Other metrics",
+            "F1 is harmonic mean of precision and recall; PR-AUC summarizes precision-recall trade-off across thresholds. Calibration asks whether predicted probabilities agree with observed frequency. Use error slices by class, time or subgroup and report sample counts."
+          ],
+          [
+            "Operational thresholds",
+            "High recall may create extra false positives. Choose threshold with cost and review capacity; report top-k precision/recall when only k items can be reviewed. Metric choices must match the decision and data distribution."
+          ]
+        ],
+        "worked": [
+          "TP=8,FN=2,FP=4,TN=86; accuracy=94%.",
+          "Precision=8/12≈66.7%, recall=8/10=80%, F1≈72.7%. Review 12 predictions to catch 8 true positives."
+        ],
+        "q": "Why not optimize accuracy for fraud or delayed-shipment risk?",
+        "answer": "Rare events make accuracy misleading. I would examine **precision and recall** at operational thresholds, use PR-AUC and calibration where useful, and compare against a simple baseline under the same split. I'd choose a threshold based on false-positive cost and review capacity.",
+        "follow": "Define how to handle zero denominators or no positive cases; don't silently drop difficult slices.",
+        "practice": "Compute metrics from confusion matrix; change FP=12 and explain reviewer trade-off; inspect rare-class and time slices.",
+        "refs": [
+          [
+            "scikit-learn model evaluation",
+            "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          ]
+        ]
+      },
+      {
+        "title": "Model lifecycle: version, release, monitor",
+        "mental": "MLOps is a repeatable process connecting data, training, evaluation, deployment and feedback, so teams can reproduce a model release.",
+        "visual": {
+          "kind": "loop",
+          "labels": [
+            "Data",
+            "Training",
+            "Evaluate",
+            "Release",
+            "Monitor"
+          ],
+          "caption": "Every stage has versions and independent evidence. Monitoring feeds back into the next release."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Reproducibility",
+            "Pin dataset/split, transforms, model weights, config, tokenizer, code, seed, metrics and environment. Track training baseline, hyperparameters and train/validation curves. A registry records model artifacts and versions; experiment tracking records runs."
+          ],
+          [
+            "Safe deployment",
+            "Validate artifacts, expected input shape and output schema; canary against baseline with predefined criteria. Roll back app/model revision on measured regression; handle irreversible schema changes separately. Do not assume rollback reverses external effects."
+          ],
+          [
+            "Monitoring and drift",
+            "Input drift is change in feature distribution; quality degradation is measured drop in outcomes. Monitor both where labels exist; data drift is not proof quality worsened. Detect train/serve skew, sample labels, report performance by time/slice and define alert action."
+          ]
+        ],
+        "margin": "A model file alone is not reproducibility. Need tokenizer, config, code, split and versioned evidence.",
+        "worked": [
+          "Hypothetical: average feature value shifts after supplier change, labels delayed.",
+          "Alert on schema/distribution, investigate data and verify performance once labels arrive; don't retrain blindly."
+        ],
+        "q": "What is drift and what would you do after detecting it?",
+        "answer": "Input drift means the incoming distribution changed; performance degradation means measured quality worsened. I'd inspect schema and **train/serve consistency**, compare labeled quality by slice when available, and only make release or retraining changes with evidence.",
+        "follow": "Canary and shadow evaluation must honor privacy, budget and side-effect boundaries; predefined rollback threshold prevents metric cherry-picking.",
+        "practice": "Make a versioned release checklist and rollback criteria; design distribution + label-based monitoring with alert action.",
+        "refs": [
+          [
+            "MLflow documentation",
+            "https://mlflow.org/docs/latest/"
+          ],
+          [
+            "HF Datasets",
+            "https://huggingface.co/docs/datasets/"
+          ]
+        ]
+      },
+      {
+        "title": "LLM evaluation: separate model and runtime",
+        "mental": "An evaluation is a repeatable test of a specific task under stated conditions. A model can select a good action and still have a runtime failure.",
+        "visual": {
+          "kind": "compare",
+          "labels": [
+            "Decision",
+            "Intent check",
+            "Execution",
+            "Effect check",
+            "Report",
+            "Evidence"
+          ],
+          "caption": "Same captured model decision can be replayed under distinct policies; this isolates runtime effects."
+        },
+        "layout": "split",
+        "concepts": [
+          [
+            "Define before testing",
+            "Write task, success predicate and dataset provenance. Separate development and final holdout; avoid tuning prompts on final answers. Pin model revision, sampling, environment, exact inputs and token caps. Repeat stochastic runs."
+          ],
+          [
+            "Record all outcomes",
+            "Report sample count, invalid response, refusals, timeout and failed cases; don't exclude inconvenient failures silently. Capture raw final decisions, not private reasoning. Record privacy/cost limitations and confidence or uncertainty."
+          ],
+          [
+            "Runtime evaluation",
+            "Distinguish correct tool intent, permitted execution, observed committed effect and final reply. Replay identical captured decisions to compare execution policy. A tiny fixture is not general model ranking, production deployment or real user traffic."
+          ]
+        ],
+        "worked": [
+          "Illustrative 12 predictions: both model configurations correct 9/12 (75%), but error costs differ.",
+          "Choose and justify cost weights before seeing results; compare failure slices. Model correctness alone doesn't guarantee safe execution."
+        ],
+        "q": "How do you prove an AI agent improved?",
+        "answer": "I'd define the task and success predicate first, freeze a held-out dataset and settings, then compare a baseline under equal conditions. I would report **failures, sample count and uncertainty**, and distinguish model decisions from observed runtime effects. Improvement is limited to that evidence.",
+        "follow": "If replaying recorded outputs, call it replay, not a fresh model benchmark. For stochastic outputs, report repeated runs and uncertainty.",
+        "practice": "Design pinned evaluation fixture and compare baseline/alternative. List model revision, seed, inputs, costs, failures and privacy limits.",
+        "refs": [
+          [
+            "Model evaluation",
+            "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          ],
+          [
+            "Agent Reliability Arena",
+            "https://github.com/tashudev/agent-reliability-arena"
+          ]
+        ]
+      },
+      {
+        "title": "Mini design: delayed-shipment risk",
+        "mental": "A useful prediction answers an operational question. Here: which deliveries should someone review before dispatch, using facts known at that time?",
+        "visual": {
+          "kind": "route",
+          "labels": [
+            "Pre-dispatch data",
+            "Validate + split",
+            "Baseline / model",
+            "Review queue"
+          ],
+          "caption": "Evaluate on future-period holdout; choose review capacity before declaring the threshold."
+        },
+        "layout": "margin",
+        "concepts": [
+          [
+            "Define the decision",
+            "Identify prediction time, target delayed delivery and available features. Do not use final outcome information or after-dispatch events. Compare against a simple shipping-mode baseline; measure improvement under time-based holdout."
+          ],
+          [
+            "Translate score to action",
+            "If reviewers can inspect only top k orders, rank by risk and report top-k precision and recall under fixed capacity. Calibrate scores if used as probabilities. Explain false positives and false negatives in operational cost."
+          ],
+          [
+            "Evidence and release",
+            "Document data source/size, leakage audit, splits, model/seed, metrics and uncertainty. Monitor drift and actual label quality; canary if appropriate. This is a proposed study design, not a published result or real-world adoption claim."
+          ]
+        ],
+        "margin": "Interview cue: state decision/time first, then data, baseline, score, capacity and mistakes. Don't just say 'I trained XGBoost.'",
+        "worked": [
+          "Hypothetical review budget: 20 of 100 orders. 16 of selected are actually late.",
+          "Top-20 precision=16/20=80%; if 40 total late, recall=16/40=40%. Model outputs alone don't decide business capacity."
+        ],
+        "q": "How would you explain this project to an interviewer?",
+        "answer": "I'd predict risk using only pre-dispatch features, split by time, and compare against a simple baseline. I would show **top-k precision and recall** at the actual review budget, inspect drift and leakage, and explain false-positive/negative costs. Any claims would be limited to the measured dataset.",
+        "follow": "If business cost weights differ, choose decision thresholds with that cost model and validate them independently.",
+        "practice": "Write a leakage-safe pipeline plan, confusion matrix, time split, review-capacity threshold and monitoring/rollback checklist.",
+        "refs": [
+          [
+            "scikit-learn pitfalls",
+            "https://scikit-learn.org/stable/common_pitfalls.html"
+          ],
+          [
+            "MLflow",
+            "https://mlflow.org/docs/latest/"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -271,7 +271,7 @@ Replay the same captured decision under different policies to isolate execution 
 
 Imagine an agent opening one support ticket for a user.
 
-[Open the handwritten diagram and worked example](../notebooks/03-agents-and-computer-use.pdf#page=7)
+[Read the related chapter in the updated 2027 notebook](../notebooks/03-agents-and-computer-use.pdf#page=36)
 
 **Meaning:** The reply can disappear after the database commit. A timeout does not mean the write failed. Keep the original key and compare the original payload; changed payload with the same key must be rejected.
 

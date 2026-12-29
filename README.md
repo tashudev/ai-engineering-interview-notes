@@ -12,17 +12,17 @@
 
 [Open the offline interview workbench](interview-workbench.html) (download the HTML and open it in a browser; GitHub's source preview is not an interactive website). It includes 36 chapter rehearsals, the original 12 quick drills and 30 illustrated experiment rehearsals (78 total), searchable study tracks, a 30-second speaking timer, worked examples and a locally saved three-point self-check (not an automated grade). No server, account or key needed.
 
-## Eleven subject bundles + one advanced notebook — 475 supplemental pages (575 pages total)
+## Eleven subject bundles + one advanced notebook — 680 supplemental pages (780 pages total)
 
-Seven foundation books now use their expanded 2027 editions at the same stable notebook paths. Earlier short editions remain in Git history; public MLOps, database, and inference editions use illustrative cases rather than private project-specific details. If the GitHub preview does not render, click **Download raw file**; the full PDF opens in any PDF reader.
+All eleven subject books now use their expanded 2027 editions at the same stable notebook paths. Earlier short editions remain in Git history; public MLOps, database, and inference editions use illustrative cases rather than private project-specific details. If the GitHub preview does not render, click **Download raw file**; the full PDF opens in any PDF reader.
 
 | Subject | Practice notebook (PDF) | Detailed practice guide | Reference notebook |
 |---|---|---|---|
 | Computer science & systems | [57-page expanded 2027 CS/DSA sketchbook](notebooks/01-cs-fundamentals.pdf) | [OS, networking, databases, concurrency](bundles/01-cs-fundamentals.md) | System Design |
-| Models, LLMs & retrieval | [7-page field notebook](notebooks/02-llms-and-ml.pdf) | [Training, transformers, serving, RAG, eval](bundles/02-llms-and-ml.md) | Hugging Face |
-| Agents, MCP & computer use | [7-page field notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
-| System design & AI production | [7-page field notebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
-| Coding & debugging | [7-page field notebook](notebooks/05-coding-and-debugging.pdf) | [DSA practice, failures, interview drills](bundles/05-coding-and-debugging.md) | System Design |
+| Models, LLMs & retrieval | [60-page expanded 2027 models, LLMs and retrieval research notebook](notebooks/02-llms-and-ml.pdf) | [Training, transformers, serving, RAG, eval](bundles/02-llms-and-ml.md) | Hugging Face |
+| Agents, MCP & computer use | [58-page expanded 2027 agent reliability case notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
+| System design & AI production | [63-page expanded 2027 architecture casebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
+| Coding & debugging | [52-page expanded 2027 coding and debugging investigation notebook](notebooks/05-coding-and-debugging.pdf) | [DSA practice, failures, interview drills](bundles/05-coding-and-debugging.md) | System Design |
 | Data engineering & MLOps | [55-page expanded 2027 public MLOps notebook](notebooks/06-data-and-mlops.pdf) | [Leakage, baselines, deployment, evaluation](bundles/06-data-and-mlops.md) | Hugging Face |
 | Computer architecture & OS | [52-page expanded 2027 illustrated notebook](notebooks/07-computer-architecture-os.pdf) | [Bits, CPU/cache/RAM, scheduling, paging, files](bundles/07-computer-architecture-os.md) | System Design |
 | Networks, web & security | [54-page expanded 2027 blue field journal](notebooks/08-networks-web-security.pdf) | [DNS/TCP/TLS/HTTP, transport, sessions, debugging](bundles/08-networks-web-security.md) | System Design |
@@ -46,7 +46,7 @@ The expanded notebooks start from plain-language mental models and add source-li
 
 ## Learning path (adjust to your interview date)
 
-**New to computing?** Begin with Computer Architecture & OS, then Networks/Web/Security, Database/Backend and Software Engineering. Follow with CS/DSA and AI Maths, then LLMs, agents, production and MLOps. Start with the corresponding expanded edition where available. The original core notebooks and unsuperseded subject notebooks remain unchanged.
+**New to computing?** Begin with Computer Architecture & OS, then Networks/Web/Security, Database/Backend and Software Engineering. Follow with CS/DSA and AI Maths, then LLMs, agents, production and MLOps. Start with the corresponding expanded edition. All eleven subject books are now expanded; the three original core notebooks remain unchanged.
 
 | Week | Read | Build and rehearse |
 |---|---|---|

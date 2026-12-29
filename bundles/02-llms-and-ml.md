@@ -269,7 +269,7 @@ Check actual model ID + pinned revision, license, tokenizer, hardware memory (we
 
 Question: when does a fictional refund window close?
 
-[Open the handwritten diagram and worked example](../notebooks/02-llms-and-ml.pdf#page=7)
+[Read the related chapter in the updated 2027 notebook](../notebooks/02-llms-and-ml.pdf#page=49)
 
 **Meaning:** Retrieval quality depends on what the search returns, not how fluent the final text is. A duplicate doesn't cover a second relevant document. Here A is found but C is missing.
 

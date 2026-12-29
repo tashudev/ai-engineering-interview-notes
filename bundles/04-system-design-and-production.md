@@ -267,7 +267,7 @@ Use synthetic fixture for deterministic checks, then separate held-out quality e
 
 Three requests share a service that can handle two at once.
 
-[Open the handwritten diagram and worked example](../notebooks/04-system-design-and-production.pdf#page=7)
+[Read the related chapter in the updated 2027 notebook](../notebooks/04-system-design-and-production.pdf#page=22)
 
 **Meaning:** Here all three requests take the same service time. C feels twice as slow because queue time counts too. More retries can make that queue worse; measure queue age and latency distribution.
 

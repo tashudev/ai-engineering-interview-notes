@@ -1,6 +1,8 @@
 # AI Engineering Interview Notes
 
-**Study → explain → implement → verify.** A practical interview-preparation collection for AI engineers, software engineers and students preparing for 2027 interviews. These are independent educational resources, not a guarantee of interview coverage or a claim of industry adoption.
+**Study → explain → implement → verify.** Free, open educational interview preparation for AI engineers, software engineers and students preparing for 2027 interviews. Explore 780 pages of illustrated PDF notebooks, practical Python exercises, system design, LLMs and RAG, AI agents and MCP, machine learning, MLOps, databases, networking, operating systems and AI maths. No account or paid API is required for the offline practice fixtures. These are independent resources, not a guarantee of interview coverage or a claim of industry adoption.
+
+Maintained by [Harshit Shah (@tashudev)](https://github.com/tashudev) · [engineering portfolio](https://harshitshah.dev/).
 
 ## Start here
 

@@ -18,7 +18,7 @@ Start here: say the concept in your own words, draw the worked scenario, answer 
 
 A vector is an ordered list of numbers.
 
-[Open the handwritten diagram and worked example](../notebooks/11-ai-maths-statistics.pdf#page=1)
+[Read the related chapter in the updated 2027 notebook](../notebooks/11-ai-maths-statistics.pdf#page=7)
 
 **Meaning:** The dot product multiplies corresponding coordinates and sums them. Cosine similarity divides by both vector lengths, so it compares direction rather than raw magnitude. A zero vector makes cosine undefined.
 
@@ -36,7 +36,7 @@ A vector is an ordered list of numbers.
 
 Two input features map into three output scores.
 
-[Open the handwritten diagram and worked example](../notebooks/11-ai-maths-statistics.pdf#page=2)
+[Read the related chapter in the updated 2027 notebook](../notebooks/11-ai-maths-statistics.pdf#page=11)
 
 **Meaning:** Matrix multiplication combines rows with columns. Inner dimensions must agree: a 1×2 row vector times 2×3 weights gives 1×3 output. A neural layer commonly adds bias and an activation after this linear operation.
 
@@ -54,7 +54,7 @@ Two input features map into three output scores.
 
 Simple prediction y = w × x; x = 1, target = 3.
 
-[Open the handwritten diagram and worked example](../notebooks/11-ai-maths-statistics.pdf#page=3)
+[Read the related chapter in the updated 2027 notebook](../notebooks/11-ai-maths-statistics.pdf#page=21)
 
 **Meaning:** Loss measures error. A gradient is the local rate of change of loss with respect to a parameter. Gradient descent moves against the gradient; step size is the learning rate. New loss is (1.8-3)^2 = 1.44.
 
@@ -72,7 +72,7 @@ Simple prediction y = w × x; x = 1, target = 3.
 
 Imagine 100 cases: 10 actual faults, 90 normal.
 
-[Open the handwritten diagram and worked example](../notebooks/11-ai-maths-statistics.pdf#page=4)
+[Read the related chapter in the updated 2027 notebook](../notebooks/11-ai-maths-statistics.pdf#page=46)
 
 **Meaning:** Conditional probability is the chance of A given B. The base rate matters: sensitivity 90% and false-positive rate 10% do not imply 90% of alerts are correct. Here precision is 50%, recall is 90%.
 
@@ -90,7 +90,7 @@ Imagine 100 cases: 10 actual faults, 90 normal.
 
 A small pilot can be useful without settling the question.
 
-[Open the handwritten diagram and worked example](../notebooks/11-ai-maths-statistics.pdf#page=5)
+[Read the related chapter in the updated 2027 notebook](../notebooks/11-ai-maths-statistics.pdf#page=41)
 
 **Meaning:** For independent Bernoulli outcomes, this plug-in standard error estimates sampling variability, not dataset bias. A small sample has wider uncertainty. Repeated or correlated tasks violate independence assumptions.
 

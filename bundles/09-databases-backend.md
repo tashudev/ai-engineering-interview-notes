@@ -19,7 +19,7 @@ Start here: say the concept in your own words, draw the worked scenario, answer 
 
 Imagine 8 records and a search for customer 42.
 
-[Open the handwritten diagram and worked example](../notebooks/09-databases-backend.pdf#page=1)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/09-databases-backend.pdf#page=17)
 
 **Meaning:** An index stores an extra searchable structure. A B-tree-style index narrows ranges and points to matching rows; the actual layout differs from this simplified binary sketch. Indexes cost disk space and write maintenance.
 
@@ -37,7 +37,7 @@ Imagine 8 records and a search for customer 42.
 
 We want every customer and their optional order.
 
-[Open the handwritten diagram and worked example](../notebooks/09-databases-backend.pdf#page=2)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/09-databases-backend.pdf#page=10)
 
 **Meaning:** An INNER JOIN keeps matching rows. A LEFT JOIN keeps each left row even if no right row matches; missing right columns are NULL. One-to-many matches can multiply rows, so aggregation must use the right grain.
 
@@ -55,7 +55,7 @@ We want every customer and their optional order.
 
 Starting balances: A has 100, B has 50.
 
-[Open the handwritten diagram and worked example](../notebooks/09-databases-backend.pdf#page=3)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/09-databases-backend.pdf#page=21)
 
 **Meaning:** Atomicity means all-or-nothing. Consistency means defined invariants hold; isolation controls interference between concurrent transactions; durability preserves committed state under the database's guarantees.
 
@@ -73,7 +73,7 @@ Starting balances: A has 100, B has 50.
 
 A customer sees 100 even though the database says 120.
 
-[Open the handwritten diagram and worked example](../notebooks/09-databases-backend.pdf#page=4)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/09-databases-backend.pdf#page=29)
 
 **Meaning:** A cache speeds repeat reads but stores copies. After a database update, a stale cache can violate expectations. A time-to-live bounds age approximately; invalidation removes copies, but races and failures still matter.
 
@@ -91,7 +91,7 @@ A customer sees 100 even though the database says 120.
 
 Design POST /orders with a clear contract.
 
-[Open the handwritten diagram and worked example](../notebooks/09-databases-backend.pdf#page=5)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/09-databases-backend.pdf#page=39)
 
 **Meaning:** An API contract specifies accepted inputs, output shape and errors. Validate untrusted input at the boundary, authorize the operation, and keep database invariants. A 400 or 422 may represent validation depending on the contract.
 

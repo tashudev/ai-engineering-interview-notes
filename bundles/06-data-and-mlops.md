@@ -260,7 +260,7 @@ Document data source/size, leakage audit, splits, model/seed, metrics and uncert
 
 We predict whether tomorrow's delivery will be late.
 
-[Open the handwritten diagram and worked example](../notebooks/06-data-and-mlops.pdf#page=7)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/06-data-and-mlops.pdf#page=5)
 
 **Meaning:** Leakage occurs when training uses information that would not exist at prediction time. An impressive evaluation can be meaningless. Reconstruct the information cutoff, split by time and compare a simple baseline.
 

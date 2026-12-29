@@ -18,7 +18,7 @@ Start here: say the concept in your own words, draw the worked scenario, answer 
 
 A bit stores one of two values: 0 or 1.
 
-[Open the handwritten diagram and worked example](../notebooks/07-computer-architecture-os.pdf#page=1)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/07-computer-architecture-os.pdf#page=4)
 
 **Meaning:** Bits are patterns, and a data format tells us their meaning. An unsigned byte holds 0 through 255. ASCII A is 65; UTF-8 may use several bytes for a character. A KiB is 1,024 bytes.
 
@@ -36,7 +36,7 @@ A bit stores one of two values: 0 or 1.
 
 Imagine cooking: what you need now must be within reach.
 
-[Open the handwritten diagram and worked example](../notebooks/07-computer-architecture-os.pdf#page=2)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/07-computer-architecture-os.pdf#page=10)
 
 **Meaning:** A CPU runs machine instructions using registers; caches reduce access to slower RAM. Main memory holds active code/data; storage keeps files across power loss. Actual latency varies by hardware.
 
@@ -54,7 +54,7 @@ Imagine cooking: what you need now must be within reach.
 
 The OS keeps tasks moving by scheduling runnable work.
 
-[Open the handwritten diagram and worked example](../notebooks/07-computer-architecture-os.pdf#page=3)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/07-computer-architecture-os.pdf#page=25)
 
 **Meaning:** A process has an isolated address space and resources. Threads share that process's memory but have their own execution state. The scheduler selects runnable threads; blocked I/O can let another run.
 
@@ -72,7 +72,7 @@ The OS keeps tasks moving by scheduling runnable work.
 
 Virtual memory gives each process its own address space.
 
-[Open the handwritten diagram and worked example](../notebooks/07-computer-architecture-os.pdf#page=4)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/07-computer-architecture-os.pdf#page=37)
 
 **Meaning:** Hardware translates virtual addresses via page tables (often cached by the TLB). A valid absent page triggers the OS to allocate or load it, then retry. Invalid or forbidden access may terminate a process.
 
@@ -90,7 +90,7 @@ Virtual memory gives each process its own address space.
 
 Your application asks the OS to store bytes.
 
-[Open the handwritten diagram and worked example](../notebooks/07-computer-architecture-os.pdf#page=5)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/07-computer-architecture-os.pdf#page=43)
 
 **Meaning:** A file system maps names to stored objects. Open returns a handle; subsequent reads and writes use it. Data may remain buffered, so a successful write is not proof of durability.
 

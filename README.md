@@ -83,3 +83,7 @@ Three deterministic reference fixtures: retrieval quality, lost-response retry/i
 - [OpenTelemetry](https://opentelemetry.io/docs/), [Python](https://docs.python.org/3/), [SQLite](https://www.sqlite.org/lang_transaction.html)
 
 Historical short-edition builders: the legacy scripts and `scripts/field_notes.json` describe the earlier supplemental notes. Run them only in a disposable checkout if you want to reproduce those historical editions; running them over the current notebook paths would replace the expanded 2027 PDFs. The three original core notebooks are unchanged. The embedded Caveat fonts are distributed with their SIL Open Font License in `assets/fonts/`. Provider-specific examples can change. Pin tool and model revisions when reproducing them. Industry diagrams are illustrative unless explicitly supported by an upstream reference. Please propose source-backed corrections, new exercises with expected outputs, or tests that expose a real gap; avoid generic question dumps.
+
+## Contribute
+
+Found a source-backed correction, a useful exercise, or a reproducible test gap? See [CONTRIBUTING.md](CONTRIBUTING.md) for small starter contributions and exact checks. Open an issue with your specific observation before proposing a larger change.

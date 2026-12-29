@@ -269,7 +269,7 @@ Count complexity with input variables defined. Mention trade-off, limitations an
 
 Input: ([)]  /  same counts, wrong nesting.
 
-[Open the handwritten diagram and worked example](../notebooks/05-coding-and-debugging.pdf#page=7)
+[Read the related chapter in the updated 2027 notebook](../notebooks/05-coding-and-debugging.pdf#page=23)
 
 **Meaning:** A stack is last-in, first-out. Read left to right: push opening symbols; for a closing symbol, compare it to the top and pop only if it matches. The final stack must be empty.
 

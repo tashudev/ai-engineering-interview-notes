@@ -12,7 +12,9 @@
 
 [Open the offline interview workbench](interview-workbench.html) (download the HTML and open it in a browser; GitHub's source preview is not an interactive website). It includes 36 chapter rehearsals, the original 12 quick drills and 30 illustrated experiment rehearsals (78 total), searchable study tracks, a 30-second speaking timer, worked examples and a locally saved three-point self-check (not an automated grade). No server, account or key needed.
 
-## Eleven subject bundles — 66 supplemental pages (166 pages total)
+## Eleven subject bundles — 311 supplemental pages (411 pages total)
+
+Five foundation books now use their expanded 2027 editions at the same stable notebook paths. Earlier short editions remain in Git history; the public MLOps and database editions use fictional cases instead of private project-specific details.
 
 | Subject | Practice notebook (PDF) | Detailed practice guide | Reference notebook |
 |---|---|---|---|
@@ -21,14 +23,14 @@
 | Agents, MCP & computer use | [7-page field notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
 | System design & AI production | [7-page field notebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
 | Coding & debugging | [7-page field notebook](notebooks/05-coding-and-debugging.pdf) | [DSA practice, failures, interview drills](bundles/05-coding-and-debugging.md) | System Design |
-| Data engineering & MLOps | [7-page field notebook](notebooks/06-data-and-mlops.pdf) | [Leakage, baselines, deployment, evaluation](bundles/06-data-and-mlops.md) | Hugging Face |
-| Computer architecture & OS | [5 illustrated pages](notebooks/07-computer-architecture-os.pdf) | [Bits, CPU/cache/RAM, scheduling, paging, files](bundles/07-computer-architecture-os.md) | System Design |
-| Networks, web & security | [4 illustrated pages](notebooks/08-networks-web-security.pdf) | [DNS/TCP/TLS/HTTP, transport, sessions, debugging](bundles/08-networks-web-security.md) | System Design |
-| Databases & backend | [5 illustrated pages](notebooks/09-databases-backend.pdf) | [Indexes, joins, ACID, cache, API contracts](bundles/09-databases-backend.md) | System Design |
-| Software engineering | [5 illustrated pages](notebooks/10-software-engineering.pdf) | [Git, regression tests, containers, CI/CD, terminal](bundles/10-software-engineering.md) | System Design |
+| Data engineering & MLOps | [55-page expanded 2027 public MLOps notebook](notebooks/06-data-and-mlops.pdf) | [Leakage, baselines, deployment, evaluation](bundles/06-data-and-mlops.md) | Hugging Face |
+| Computer architecture & OS | [52-page expanded 2027 illustrated notebook](notebooks/07-computer-architecture-os.pdf) | [Bits, CPU/cache/RAM, scheduling, paging, files](bundles/07-computer-architecture-os.md) | System Design |
+| Networks, web & security | [54-page expanded 2027 blue field journal](notebooks/08-networks-web-security.pdf) | [DNS/TCP/TLS/HTTP, transport, sessions, debugging](bundles/08-networks-web-security.md) | System Design |
+| Databases & backend | [56-page expanded 2027 public database notebook](notebooks/09-databases-backend.pdf) | [Indexes, joins, ACID, cache, API contracts](bundles/09-databases-backend.md) | System Design |
+| Software engineering | [54-page expanded 2027 software field notebook](notebooks/10-software-engineering.pdf) | [Git, regression tests, containers, CI/CD, terminal](bundles/10-software-engineering.md) | System Design |
 | AI maths & statistics | [5 illustrated pages](notebooks/11-ai-maths-statistics.pdf) | [Vectors, matrices, gradient, Bayes, sampling](bundles/11-ai-maths-statistics.md) | Hugging Face |
 
-Each new handwritten chapter starts with a plain-language mental model, then an open diagram, precise explanation, concrete worked example, natural first-person interview response, optional advanced follow-up and independent exercise. The paired Markdown guide preserves the earlier material and extends each chapter with source-specific study directions. Read a chapter, speak the answer aloud, then build or test the example.
+The expanded notebooks start from plain-language mental models and add source-linked explanations, diagrams, worked examples, interview practice, and exercises. The paired Markdown guides retain the compact study examples; their PDF links point to related chapters in the current books. Read a chapter, speak the answer aloud, then build or test the example.
 
 ## Original illustrated notebooks — all 100 pages retained
 
@@ -40,7 +42,7 @@ Each new handwritten chapter starts with a plain-language mental model, then an 
 
 ## Learning path (adjust to your interview date)
 
-**New to computing?** Begin with Computer Architecture & OS, then Networks/Web/Security, Database/Backend and Software Engineering. Follow with CS/DSA and AI Maths, then LLMs, agents, production and MLOps. Each existing field notebook ends with a full-page illustrated experiment. New foundation notebooks use the same experiment-led teaching format; the first 136 pages remain unchanged in substance.
+**New to computing?** Begin with Computer Architecture & OS, then Networks/Web/Security, Database/Backend and Software Engineering. Follow with CS/DSA and AI Maths, then LLMs, agents, production and MLOps. Start with the corresponding expanded edition where available. The original core notebooks and unsuperseded subject notebooks remain unchanged.
 
 | Week | Read | Build and rehearse |
 |---|---|---|
@@ -74,4 +76,4 @@ Three deterministic reference fixtures: retrieval quality, lost-response retry/i
 - [Google SRE](https://sre.google/sre-book/monitoring-distributed-systems/), [OWASP API Security](https://owasp.org/www-project-api-security/)
 - [OpenTelemetry](https://opentelemetry.io/docs/), [Python](https://docs.python.org/3/), [SQLite](https://www.sqlite.org/lang_transaction.html)
 
-Supplemental PDF and expanded-guide build: install optional ReportLab and PyMuPDF; run `python scripts/build_notebooks.py` followed by `python scripts/build_study_experiments.py`. The latter appends the 30 illustrated experiments, expands the source guides, and updates the workbench. It is safe to rerun after the base builder. The structured source is `scripts/field_notes.json`; the embedded Caveat fonts are distributed with their SIL Open Font License in `assets/fonts/`. The original PDFs are unmodified. Provider-specific examples can change. Pin tool and model revisions when reproducing them. Industry diagrams are illustrative unless explicitly supported by an upstream reference. Please propose source-backed corrections, new exercises with expected outputs, or tests that expose a real gap; avoid generic question dumps.
+Historical short-edition builders: the legacy scripts and `scripts/field_notes.json` describe the earlier supplemental notes. Run them only in a disposable checkout if you want to reproduce those historical editions; running them over the current notebook paths would replace the expanded 2027 PDFs. The three original core notebooks are unchanged. The embedded Caveat fonts are distributed with their SIL Open Font License in `assets/fonts/`. Provider-specific examples can change. Pin tool and model revisions when reproducing them. Industry diagrams are illustrative unless explicitly supported by an upstream reference. Please propose source-backed corrections, new exercises with expected outputs, or tests that expose a real gap; avoid generic question dumps.

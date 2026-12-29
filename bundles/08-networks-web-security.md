@@ -18,7 +18,7 @@ Start here: say the concept in your own words, draw the worked scenario, answer 
 
 Browser wants https://store.example/orders
 
-[Open the handwritten diagram and worked example](../notebooks/08-networks-web-security.pdf#page=1)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/08-networks-web-security.pdf#page=2)
 
 **Meaning:** DNS resolves names, TCP provides a reliable byte stream, TLS authenticates the server and protects traffic, and HTTP exchanges application messages. This is a simplified HTTPS-over-TCP path; HTTP/3 uses QUIC.
 
@@ -36,7 +36,7 @@ Browser wants https://store.example/orders
 
 Link capacity and response delay are different.
 
-[Open the handwritten diagram and worked example](../notebooks/08-networks-web-security.pdf#page=2)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/08-networks-web-security.pdf#page=9)
 
 **Meaning:** Bandwidth measures data per unit time. Latency measures delay before or during an operation. Packets can be lost; TCP retransmits to deliver ordered bytes, whereas UDP itself does not guarantee delivery.
 
@@ -54,7 +54,7 @@ Link capacity and response delay are different.
 
 A user can sign in and still lack permission.
 
-[Open the handwritten diagram and worked example](../notebooks/08-networks-web-security.pdf#page=3)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/08-networks-web-security.pdf#page=37)
 
 **Meaning:** Authentication establishes identity. Authorization checks whether that identity may access this resource. Cookies can carry a session identifier; the server must validate it and enforce permissions each time.
 
@@ -72,7 +72,7 @@ A user can sign in and still lack permission.
 
 Use the evidence, not random changes.
 
-[Open the handwritten diagram and worked example](../notebooks/08-networks-web-security.pdf#page=4)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/08-networks-web-security.pdf#page=52)
 
 **Meaning:** Use browser DevTools Network to inspect method, status, timing and response. A 503 means the request reached an HTTP-speaking component; 401 indicates authentication is needed, 403 denial, 404 not found.
 

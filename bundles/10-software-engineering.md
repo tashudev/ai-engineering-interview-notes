@@ -18,7 +18,7 @@ Start here: say the concept in your own words, draw the worked scenario, answer 
 
 A Git branch is a name pointing to a commit.
 
-[Open the handwritten diagram and worked example](../notebooks/10-software-engineering.pdf#page=1)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/10-software-engineering.pdf#page=6)
 
 **Meaning:** A commit records a snapshot and parent(s); branches name commit tips. A merge combines histories and may need conflict resolution. Rebase rewrites feature commits onto a new base; avoid rewriting a shared branch blindly.
 
@@ -36,7 +36,7 @@ A Git branch is a name pointing to a commit.
 
 An API calculates 10% discount; rounding is wrong.
 
-[Open the handwritten diagram and worked example](../notebooks/10-software-engineering.pdf#page=2)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/10-software-engineering.pdf#page=19)
 
 **Meaning:** A regression is a previously working behavior that breaks. Reproduce with a minimal input, specify the rule, write a failing test, fix the cause and rerun related tests. Monetary arithmetic needs explicit precision and rounding rules.
 
@@ -54,7 +54,7 @@ An API calculates 10% discount; rounding is wrong.
 
 Package runtime and dependencies in a container image.
 
-[Open the handwritten diagram and worked example](../notebooks/10-software-engineering.pdf#page=3)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/10-software-engineering.pdf#page=37)
 
 **Meaning:** An image packages executable code, libraries and metadata. A container runs the image with isolated processes/filesystem views, sharing the host kernel in common setups. Configuration and data often live outside the image.
 
@@ -72,7 +72,7 @@ Package runtime and dependencies in a container image.
 
 Release a service without forgetting rollback.
 
-[Open the handwritten diagram and worked example](../notebooks/10-software-engineering.pdf#page=4)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/10-software-engineering.pdf#page=29)
 
 **Meaning:** Continuous integration (CI) runs checks on changes. Continuous delivery/deployment automates release steps after gates. A staged rollout and production monitoring can limit blast radius; tests cannot prove every real-world case.
 
@@ -90,7 +90,7 @@ Release a service without forgetting rollback.
 
 The shell passes commands to programs with a context.
 
-[Open the handwritten diagram and worked example](../notebooks/10-software-engineering.pdf#page=5)
+[Read the related chapter in the 2027 expanded notebook](../notebooks/10-software-engineering.pdf#page=34)
 
 **Meaning:** A shell starts commands with arguments, a working directory and environment variables. Relative paths start at the working directory. PATH helps locate executables. Exit status typically reports success (0) or failure.
 

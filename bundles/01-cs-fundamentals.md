@@ -254,7 +254,7 @@ Validate types, limits and permitted fields; parameterize database queries inste
 
 Two customers buy the last item at the same time.
 
-[Open the handwritten diagram and worked example](../notebooks/01-cs-fundamentals.pdf#page=7)
+[Read the related chapter in the updated 2027 notebook](../notebooks/09-databases-backend.pdf#page=25)
 
 **Meaning:** A check followed by a separate write is not atomic: another request can change the value between them. An atomic conditional update plus transaction checks the condition and modifies the row together.
 

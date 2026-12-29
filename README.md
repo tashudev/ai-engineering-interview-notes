@@ -12,13 +12,13 @@
 
 [Open the offline interview workbench](interview-workbench.html) (download the HTML and open it in a browser; GitHub's source preview is not an interactive website). It includes 36 chapter rehearsals, the original 12 quick drills and 30 illustrated experiment rehearsals (78 total), searchable study tracks, a 30-second speaking timer, worked examples and a locally saved three-point self-check (not an automated grade). No server, account or key needed.
 
-## Eleven subject bundles — 311 supplemental pages (411 pages total)
+## Eleven subject bundles + one advanced notebook — 475 supplemental pages (575 pages total)
 
-Five foundation books now use their expanded 2027 editions at the same stable notebook paths. Earlier short editions remain in Git history; the public MLOps and database editions use fictional cases instead of private project-specific details.
+Seven foundation books now use their expanded 2027 editions at the same stable notebook paths. Earlier short editions remain in Git history; public MLOps, database, and inference editions use illustrative cases rather than private project-specific details. If the GitHub preview does not render, click **Download raw file**; the full PDF opens in any PDF reader.
 
 | Subject | Practice notebook (PDF) | Detailed practice guide | Reference notebook |
 |---|---|---|---|
-| Computer science & systems | [7-page field notebook](notebooks/01-cs-fundamentals.pdf) | [OS, networking, databases, concurrency](bundles/01-cs-fundamentals.md) | System Design |
+| Computer science & systems | [57-page expanded 2027 CS/DSA sketchbook](notebooks/01-cs-fundamentals.pdf) | [OS, networking, databases, concurrency](bundles/01-cs-fundamentals.md) | System Design |
 | Models, LLMs & retrieval | [7-page field notebook](notebooks/02-llms-and-ml.pdf) | [Training, transformers, serving, RAG, eval](bundles/02-llms-and-ml.md) | Hugging Face |
 | Agents, MCP & computer use | [7-page field notebook](notebooks/03-agents-and-computer-use.pdf) | [Tool contracts, memory, approval, browser recovery](bundles/03-agents-and-computer-use.md) | AI Agents |
 | System design & AI production | [7-page field notebook](notebooks/04-system-design-and-production.pdf) | [Capacity, reliability, cost, observability](bundles/04-system-design-and-production.md) | System Design |
@@ -28,9 +28,13 @@ Five foundation books now use their expanded 2027 editions at the same stable no
 | Networks, web & security | [54-page expanded 2027 blue field journal](notebooks/08-networks-web-security.pdf) | [DNS/TCP/TLS/HTTP, transport, sessions, debugging](bundles/08-networks-web-security.md) | System Design |
 | Databases & backend | [56-page expanded 2027 public database notebook](notebooks/09-databases-backend.pdf) | [Indexes, joins, ACID, cache, API contracts](bundles/09-databases-backend.md) | System Design |
 | Software engineering | [54-page expanded 2027 software field notebook](notebooks/10-software-engineering.pdf) | [Git, regression tests, containers, CI/CD, terminal](bundles/10-software-engineering.md) | System Design |
-| AI maths & statistics | [5 illustrated pages](notebooks/11-ai-maths-statistics.pdf) | [Vectors, matrices, gradient, Bayes, sampling](bundles/11-ai-maths-statistics.md) | Hugging Face |
+| AI maths & statistics | [56-page expanded 2027 AI maths deep notebook](notebooks/11-ai-maths-statistics.pdf) | [Vectors, matrices, gradient, Bayes, sampling](bundles/11-ai-maths-statistics.md) | Hugging Face |
 
 The expanded notebooks start from plain-language mental models and add source-linked explanations, diagrams, worked examples, interview practice, and exercises. The paired Markdown guides retain the compact study examples; their PDF links point to related chapters in the current books. Read a chapter, speak the answer aloud, then build or test the example.
+
+## Advanced: LLM inference and AI systems engineering
+
+[63-page 2027 public learning edition](notebooks/21-llm-inference-ai-systems-engineering-2027.pdf) — model-serving mechanics, memory, batching, benchmark interpretation, evaluation and production controls.
 
 ## Original illustrated notebooks — all 100 pages retained
 
